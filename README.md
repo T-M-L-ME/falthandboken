@@ -2,7 +2,7 @@
 
 En mobilvänlig och offline-anpassad fälthandbok för att snabbt känna igen, särskilja och logga 20 invasiva växter i Sverige.
 
-Live-app: https://T-M-L-ME.github.io/falthandboken/ <br><br>
+App: https://T-M-L-ME.github.io/falthandboken/ <br><br>
 När du öppnar länken på mobilen kommer du få fråga om du vill installera, gör detta för att lätt komma åt webbsidan från dina appar. Detta gör även att du alltid har den senaste versionen av appen (uppdateras nästa gång du öppnar appen med internetanslutning).
 <br><br>
 <br><br>
