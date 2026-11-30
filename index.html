@@ -1264,6 +1264,9 @@
             let toastTimer = null;
             let liveStream = null;
             let deferredInstallPrompt = null;
+            let openModalStack = [];
+            let pendingHistoryBack = false;
+
 
             const lightboxState = {
                 images: [],
@@ -1335,19 +1338,62 @@
                 }
             }
 
+            function hideModalDom(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+    if (id === 'modal-scanner' && typeof stopLiveCamera === 'function') {
+        stopLiveCamera();
+    }
+}
+
             function openModal(id) {
                 const m = document.getElementById(id);
                 if (!m) return;
                 m.classList.remove('hidden');
                 m.classList.add('flex');
+
+                const existingIdx = openModalStack.indexOf(id);
+                if (existingIdx !== -1) {
+                    openModalStack.splice(existingIdx, 1);
+                }
+                openModalStack.push(id);
+
+                if (pendingHistoryBack) {
+                    pendingHistoryBack = false;
+                    window.history.replaceState({ modalId: id, modalDepth: openModalStack.length }, '');
+                } else {
+                    window.history.pushState({ modalId: id, modalDepth: openModalStack.length }, '');
+                }
             }
 
             function closeModal(id) {
-                const m = document.getElementById(id);
-                if (!m) return;
-                m.classList.add('hidden');
-                m.classList.remove('flex');
+                const idx = openModalStack.lastIndexOf(id);
+                hideModalDom(id);
+                if (idx === -1) return;
+
+                const wasTop = idx === openModalStack.length - 1;
+                openModalStack.splice(idx, 1);
+
+                if (wasTop && window.history.state && window.history.state.modalId === id) {
+                    pendingHistoryBack = true;
+                    setTimeout(function () {
+                        if (pendingHistoryBack) {
+                            pendingHistoryBack = false;
+                            window.history.back();
+                        }
+                    }, 0);
+                }
             }
+
+            window.addEventListener('popstate', function () {
+                if (openModalStack.length > 0) {
+                    const topId = openModalStack.pop();
+                    hideModalDom(topId);
+                }
+            });
+
 
             function isPublicRelease() {
                 const isPub = document.documentElement.getAttribute('data-public-release') === '1';
