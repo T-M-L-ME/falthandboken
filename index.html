@@ -420,7 +420,7 @@
         <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden animate-pop">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <div>
-                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Visningsläge för kollega</div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Visningsläge</div>
                     <h2 id="share-photo-title" class="text-lg font-extrabold text-slate-800">Fältfoto</h2>
                 </div>
                 <button type="button" data-close-modal="modal-share-photo" class="icon-btn text-slate-500 font-bold" aria-label="Stäng">✕</button>
@@ -472,7 +472,7 @@
                     </div>
                     <div id="scan-color-summary" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
                     <div class="flex flex-wrap gap-2 pt-1">
-                        <button type="button" id="btn-scan-share" class="btn-secondary text-xs py-2 flex-1">Visa för kollega</button>
+                        <button type="button" id="btn-scan-share" class="btn-secondary text-xs py-2 flex-1">Visa</button>
                         <button type="button" id="btn-scan-save-log" class="btn-clean text-xs py-2 flex-1">Spara som fältfynd</button>
                     </div>
                 </div>
@@ -1193,6 +1193,36 @@
                     lookalikes: 'Svår att skilja från vanlig vattenpest (Elodea canadensis), men smal vattenpest har spetsigare, smalare och bakåtböjda blad. Osäker? Rapportera som "vattenpester" med bild.',
                     lookalikeSpecies: [
                         { label: 'Vanlig vattenpest', query: 'Vattenpest Elodea canadensis', match: 'vanlig vattenpest' }
+                    ]
+                },
+                {
+                    id: 'vattenpest',
+                    sv: 'Vattenpest',
+                    lat: 'Elodea canadensis',
+                    phonetic: '[e-lo-de-a ka-na-den-sis]',
+                    image: 'vaxter/vattenpest.jpg',
+                    type: 'water',
+                    regionText: 'Hela södra & mellersta Sverige (+ norra kusten)',
+                    eu: false,
+                    euNote: '',
+                    healthWarning: '',
+                    healthLink: '',
+                    spreadWarning: 'Sprids mycket lätt via lösa växtdelar med vatten, båtar, redskap och fåglar. Övervintrar under is.',
+                    colors: ['vit', 'gron'],
+                    traits: ['water'],
+                    height: 'Slingor upp till ett par meter',
+                    bloom: 'Sommar',
+                    reportName: 'Rappen (vattenlevande arter)',
+                    reportUrl: 'https://rappen.nu/',
+                    features: [
+                        'Flerårig vattenväxt i söt- och brackvatten (0,15-4 m djup).',
+                        'Bladen är omkring 5–17,5 mm långa och cirka 1,4–5,6 mm breda och sitter i kransar om tre (ibland 4) blad runt stjälken.',
+                        'Små vita blommor.'
+                    ],
+                    habitat: 'Sötvattensart som finns i sjöar, dammar, lugna vattendrag och våtmarker. Förekommer även i brackvattenområden.',
+                    lookalikes: 'Kan lätt förväxlas med smal vattenpest (E. nuttallii). E.nuttallis blad är vanligen smalare och bladets spets är smalt spetsig. Stjälken på smal vattenpest har fler/tätare förgreningar än på vattenpest. Osäker? Rapportera som "vattenpester" med bild.',
+                    lookalikeSpecies: [
+                        { label: 'Smal vattenpest', query: 'Elodea nuttallii', match: 'smal vattenpest' }
                     ]
                 },
                 {
