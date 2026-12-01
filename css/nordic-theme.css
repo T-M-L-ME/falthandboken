@@ -1,0 +1,216 @@
+/* ==========================================
+   NORDISK PAPPERSSTIL – DELADE DESIGN-TOKENS
+   Grundtema (Ljust: Papper / Mörkt: Skiffer)
+   Återanvänd denna fil i alla dina lärappar.
+=========================================== */
+:root {
+    color-scheme: light;
+
+    --bg-canvas: #F6F4EE;
+    --bg-surface: #FCFBF8;
+    --bg-surface-alpha: rgba(252, 251, 248, 0.94);
+    --bg-subtle: #ECE8DF;
+    --bg-subtle-hover: #E2DDD2;
+    --border-hairline: #DDD7CB;
+    --border-strong: #C9C1B3;
+
+    --text-primary: #1F2328;
+    --text-secondary: #4D545C;
+    --text-muted: #5F666E;
+
+    --accent-primary: #2B5B75;
+    --accent-hover: #21475C;
+    --accent-on: #FCFBF8;
+    --accent-ring: rgba(43, 91, 117, 0.22);
+
+    --state-correct: #2C694D;
+    --state-correct-bg: #E5F1EB;
+    --state-correct-border: #B7D8C7;
+
+    --state-wrong: #A43D36;
+    --state-wrong-bg: #F7E8E6;
+    --state-wrong-border: #E5BFBA;
+
+    --state-hint: #8A5C12;
+    --state-hint-bg: #F6EEDF;
+    --state-hint-border: #DFCCA8;
+
+    --tag-eu: #4C4B80;
+    --tag-eu-bg: #ECEBF6;
+    --tag-eu-border: #CCC9E5;
+
+    --tag-water: #255A74;
+    --tag-water-bg: #E6F0F5;
+    --tag-water-border: #B9D4E3;
+
+    --font-sans: 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --radius-card: 12px;
+    --radius-control: 10px;
+    --modal-shadow: 0 20px 44px -16px rgba(31, 35, 40, 0.22);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-canvas: #181A1D;
+    --bg-surface: #22252A;
+    --bg-surface-alpha: rgba(34, 37, 42, 0.94);
+    --bg-subtle: #2C3037;
+    --bg-subtle-hover: #353A43;
+    --border-hairline: #363B44;
+    --border-strong: #4A515D;
+
+    --text-primary: #EAE6DF;
+    --text-secondary: #B7BDC6;
+    --text-muted: #9BA2AC;
+
+    --accent-primary: #7EB3D1;
+    --accent-hover: #94C2DC;
+    --accent-on: #12171A;
+    --accent-ring: rgba(126, 179, 209, 0.28);
+
+    --state-correct: #7BC4A0;
+    --state-correct-bg: #1D3228;
+    --state-correct-border: #2F5542;
+
+    --state-wrong: #E38A82;
+    --state-wrong-bg: #382221;
+    --state-wrong-border: #633836;
+
+    --state-hint: #E0B46A;
+    --state-hint-bg: #342B1D;
+    --state-hint-border: #5E4C2F;
+
+    --tag-eu: #B6B4EC;
+    --tag-eu-bg: #26263A;
+    --tag-eu-border: #43436A;
+
+    --tag-water: #84BDD9;
+    --tag-water-bg: #1C2E38;
+    --tag-water-border: #315263;
+
+    --modal-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.65);
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas) !important;
+    color: var(--text-primary) !important;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    touch-action: manipulation;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+input, textarea, select {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.btn-clean {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.2rem;
+    border-radius: var(--radius-control);
+    font-weight: 700;
+    background-color: var(--accent-primary);
+    color: var(--accent-on);
+    border: 1px solid var(--accent-primary);
+    box-shadow: none;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    cursor: pointer;
+}
+.btn-clean:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+.btn-clean:active { transform: scale(0.98); }
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-control);
+    font-weight: 700;
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-hairline);
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    cursor: pointer;
+}
+.btn-secondary:hover {
+    background-color: var(--bg-subtle-hover);
+    border-color: var(--border-strong);
+}
+.btn-secondary:active { transform: scale(0.98); }
+
+.icon-btn {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: var(--radius-control);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-hairline);
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    cursor: pointer;
+}
+.icon-btn:hover {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+}
+.icon-btn:active { transform: scale(0.96); }
+
+.input-clean {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    padding: 0.68rem 0.9rem;
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.input-clean::placeholder { color: var(--text-muted); }
+.input-clean:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.98) translateY(6px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.animate-pop {
+    animation: popIn 0.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

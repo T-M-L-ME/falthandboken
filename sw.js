@@ -1,5 +1,20 @@
-const CACHE_NAME = 'falthandbok-v5';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png?v=2', './icon-512.png?v=2'];
+const CACHE_NAME = 'falthandbok-v6';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './css/nordic-theme.css',
+  './css/app.css',
+  './js/plants-data.js',
+  './js/embedded-images.js',
+  './js/theme.js',
+  './js/logbook.js',
+  './js/scanner.js',
+  './js/pwa-export.js',
+  './js/app.js'
+];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -12,7 +27,10 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(
+        keys.filter(function (k) { return k !== CACHE_NAME; })
+            .map(function (k) { return caches.delete(k); })
+      );
     }).then(function () { return self.clients.claim(); })
   );
 });
