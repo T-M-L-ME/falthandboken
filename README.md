@@ -10,7 +10,7 @@ När du öppnar länken på mobilen kommer du få fråga om du vill installera, 
   
 ## **Funktioner i appen**
 
-20 arter med fältfakta: Kännetecken, blomningstid, storlek, livsmiljö och varningar (t.ex. EU-listade arter och hälsovarningar).
+21 arter med fältfakta: Kännetecken, blomningstid, storlek, livsmiljö och varningar (t.ex. EU-listade arter och hälsovarningar).
 
 Förväxlingsarter: Klickbara namn på liknande inhemska och främmande arter för snabb jämförelse.
 
