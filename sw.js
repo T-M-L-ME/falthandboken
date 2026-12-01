@@ -1,5 +1,5 @@
-const CACHE_NAME = 'falthandbok-v4';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'falthandbok-v5';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png?v=2', './icon-512.png?v=2'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
