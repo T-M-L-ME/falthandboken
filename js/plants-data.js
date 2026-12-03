@@ -656,3 +656,27 @@ const PLANTS = [
         ]
     }
 ];
+
+const PLANT_TAXON_IDS = {
+    blomsterlupin: 221248,
+    gudatrad: 222201,
+    gul_skunkkalla: 219576,
+    japansk_traddodare: 219651,
+    jattebalsamin: 221100,
+    jatteloka: 219680,
+    kanadensiskt_gullris: 220325,
+    kaukasiskt_fetblad: 223356,
+    parksallat: 220076,
+    parkslide: 220782,
+    sibiriskt_fetblad: 223354,
+    sidenort: 249004,
+    sparroxbar: 222991,
+    strandkotula: 223009,
+    syrenslide: 220845,
+    vresros: 223120,
+    kabomba: 221510,
+    sjogull: 222110,
+    smal_vattenpest: 219565,
+    vattenpest: 219564,
+    sydfyrling: 265281
+};
