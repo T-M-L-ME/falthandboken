@@ -41,6 +41,16 @@
     background-color: var(--bg-subtle-hover);
 }
 
+/* Dölj webbläsarens inbyggda rensa-kryss eftersom vi har #btn-clear-search */
+#search-input::-webkit-search-decoration,
+#search-input::-webkit-search-cancel-button,
+#search-input::-webkit-search-results-button,
+#search-input::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
 /* ==========================================
    TAILWIND-BRYGGA (inkl. JS-renderade kort & chips)
 =========================================== */
