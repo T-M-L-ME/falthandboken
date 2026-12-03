@@ -1,13 +1,15 @@
 'use strict';
 
 // ==========================================
-// NETLIFY PWA-EXPORT (ZIP + MANIFEST + SW)
+// FRISTÅENDE PWA-EXPORT (ZIP + MANIFEST + SW)
+// Slår ihop lokala CSS- och JS-filer samt inbakade bilder
+// till en helt fristående index.html för Netlify / delning.
 // ==========================================
 function buildManifestJsonString() {
     return JSON.stringify({
         name: 'Fälthandbok – Invasiva växter',
         short_name: 'Fälthandbok',
-        description: 'Sökbar fälthandbok för 20 invasiva växter i Sverige med varningar, GPS och rapportering.',
+        description: 'Sökbar fälthandbok för ' + PLANTS.length + ' invasiva växter i Sverige med varningar, GPS och rapportering.',
         start_url: './',
         scope: './',
         display: 'standalone',
@@ -22,9 +24,10 @@ function buildManifestJsonString() {
 }
 
 function buildServiceWorkerString() {
+    // Fristående export: all CSS, JS och alla bilder ligger inuti index.html
     return [
-        "const CACHE_NAME = 'falthandbok-v2';",
-        "const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './css/nordic-theme.css', './css/app.css', './js/plants-data.js', './js/embedded-images.js', './js/theme.js', './js/logbook.js', './js/scanner.js', './js/pwa-export.js', './js/app.js'];",
+        "const CACHE_NAME = 'falthandbok-standalone-v3';",
+        "const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];",
         "",
         "self.addEventListener('install', function (event) {",
         "  event.waitUntil(",
@@ -76,23 +79,53 @@ function buildServiceWorkerString() {
     ].join('\n');
 }
 
-function buildExportedPublicHtml() {
+function isLocalAssetUrl(url) {
+    if (!url) return false;
+    const trimmed = String(url).trim();
+    if (!trimmed) return false;
+    if (/^(?:https?:|\/\/|data:|blob:)/i.test(trimmed)) return false;
+    return true;
+}
+
+async function fetchLocalTextAsset(url) {
+    let res;
+    try {
+        res = await fetch(url, { cache: 'no-store' });
+    } catch (e) {
+        res = await fetch(url);
+    }
+    if (!res || !res.ok) {
+        throw new Error('Kunde inte läsa ' + url + ' (status ' + (res ? res.status : 'nätverksfel') + ')');
+    }
+    return await res.text();
+}
+
+function stripLeadingUseStrict(code) {
+    return String(code || '').replace(/^\s*(['"])use strict\1;\s*/i, '');
+}
+
+async function buildExportedPublicHtml() {
     const mergedMain = getMergedMainImages();
     const mergedExtra = getMergedExtraImagesMap();
     const clone = document.documentElement.cloneNode(true);
 
     // Markera som publik version (döljer admin-knappen för kollegor)
     clone.setAttribute('data-public-release', '1');
+    // Låt mottagarens eget systemtema/val gälla vid start
+    clone.removeAttribute('data-theme');
+    clone.removeAttribute('data-dyslexia');
 
-    // Stäng öppna modaler i klonen
-    clone.querySelectorAll('#modal-detail, #modal-lightbox, #modal-log, #modal-share-photo, #modal-scanner, #modal-report, #modal-mobile-pack').forEach(function (m) {
+    // Stäng öppna modaler och rensa dynamiskt innehåll i klonen
+    clone.querySelectorAll('#modal-detail, #modal-lightbox, #modal-log, #modal-share-photo, #modal-scanner, #modal-report, #modal-mobile-pack, #modal-settings').forEach(function (m) {
         m.classList.add('hidden');
         m.classList.remove('flex');
     });
     const banner = clone.querySelector('#install-banner');
     if (banner) banner.classList.add('hidden');
-    const grid = clone.querySelector('#plants-grid');
-    if (grid) grid.innerHTML = '';
+    ['#plants-grid', '#mobile-img-list', '#detail-body', '#log-list', '#scan-results', '#share-photo-body'].forEach(function (sel) {
+        const node = clone.querySelector(sel);
+        if (node) node.innerHTML = '';
+    });
 
     // Rensa runtime-genererade Tailwind/PWA-taggar
     clone.querySelectorAll('head style').forEach(function (st) {
@@ -100,8 +133,36 @@ function buildExportedPublicHtml() {
     });
     clone.querySelectorAll('[data-runtime-pwa="1"]').forEach(function (el) { el.remove(); });
 
-    // Lägg in statiska PWA-länkar för Netlify
     const head = clone.querySelector('head');
+
+    // 1. Slå ihop alla lokala CSS-filer (<link rel="stylesheet" href="./...">) till <style id="app-styles">
+    const localCssLinks = Array.prototype.slice.call(
+        clone.querySelectorAll('head link[rel="stylesheet"]')
+    ).filter(function (link) {
+        return isLocalAssetUrl(link.getAttribute('href'));
+    });
+
+    if (localCssLinks.length > 0 && head) {
+        const cssParts = [];
+        for (let i = 0; i < localCssLinks.length; i++) {
+            const href = localCssLinks[i].getAttribute('href');
+            const cssText = await fetchLocalTextAsset(href);
+            cssParts.push('/* === ' + href + ' === */\n' + cssText.trim());
+        }
+        const safeStyleRe = new RegExp('<' + '/style', 'gi');
+        const combinedCss = cssParts.join('\n\n').replace(safeStyleRe, '<' + '\\/style');
+
+        let styleTag = clone.querySelector('head style#app-styles');
+        if (!styleTag) {
+            styleTag = document.createElement('style');
+            styleTag.id = 'app-styles';
+            head.insertBefore(styleTag, localCssLinks[0]);
+        }
+        styleTag.textContent = (styleTag.textContent ? styleTag.textContent + '\n\n' : '') + combinedCss;
+        localCssLinks.forEach(function (link) { link.remove(); });
+    }
+
+    // 2. Lägg in statiska PWA-länkar för Netlify
     if (head) {
         const addLink = function (rel, href, extra) {
             if (head.querySelector('link[rel="' + rel + '"][href="' + href + '"]')) return;
@@ -116,10 +177,44 @@ function buildExportedPublicHtml() {
         addLink('apple-touch-icon', './icon-192.png');
     }
 
+    // 3. Baka in alla huvudbilder och extrabilder (inkl. nytillagda växter) i JSON-taggarna
     const embMainNode = clone.querySelector('#embedded-plant-images');
     if (embMainNode) embMainNode.textContent = JSON.stringify(mergedMain).replace(/</g, '\\u003c');
     const embExtraNode = clone.querySelector('#embedded-extra-images');
     if (embExtraNode) embExtraNode.textContent = JSON.stringify(mergedExtra).replace(/</g, '\\u003c');
+
+    // 4. Slå ihop alla lokala JS-filer (<script src="./...">) till en enda inline <script>
+    //    (hoppar över embedded-images.js eftersom alla bilder redan bakats in i #embedded-plant-images)
+    const localScripts = Array.prototype.slice.call(
+        clone.querySelectorAll('script[src]')
+    ).filter(function (sc) {
+        return isLocalAssetUrl(sc.getAttribute('src'));
+    });
+
+    if (localScripts.length > 0) {
+        const jsParts = [];
+        for (let i = 0; i < localScripts.length; i++) {
+            const src = localScripts[i].getAttribute('src');
+            if (/embedded-images\.js(?:\?|$)/i.test(src)) {
+                continue;
+            }
+            const jsText = await fetchLocalTextAsset(src);
+            jsParts.push('// === ' + src + ' ===\n' + stripLeadingUseStrict(jsText).trim());
+        }
+
+        const safeScriptRe = new RegExp('<' + '/script', 'gi');
+        const bundledCode = '(function () {\n\'use strict\';\n\n'
+            + jsParts.join('\n\n').replace(safeScriptRe, '<' + '\\/script')
+            + '\n})();';
+
+        const inlineScript = document.createElement('script');
+        inlineScript.id = 'app-bundle';
+        inlineScript.textContent = bundledCode;
+
+        const firstLocalScript = localScripts[0];
+        firstLocalScript.parentNode.insertBefore(inlineScript, firstLocalScript);
+        localScripts.forEach(function (sc) { sc.remove(); });
+    }
 
     return '<!DOCTYPE html>\n' + clone.outerHTML;
 }
@@ -217,22 +312,70 @@ function triggerBlobDownload(blob, filename) {
     setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
 }
 
-function downloadNetlifyZipPackage() {
-    const html = buildExportedPublicHtml();
-    const manifest = buildManifestJsonString();
-    const sw = buildServiceWorkerString();
-    const icon192 = dataUrlToUint8Array(createAppIconDataUrl(192));
-    const icon512 = dataUrlToUint8Array(createAppIconDataUrl(512));
+function handleExportError(err) {
+    if (location.protocol === 'file:') {
+        alert(
+            'Webbläsaren blockerar läsning av externa CSS- och JS-filer när index.html öppnas direkt från hårddisken (file://).\n\n'
+            + 'Öppna projektet via GitHub Pages / Netlify med ?admin=1 eller via en lokal webbserver (t.ex. tillägget Live Server i VS Code) så slås allt ihop automatiskt till en fristående fil.'
+        );
+        showToast('Öppna via lokal server eller HTTPS (?admin=1) för fristående export');
+        return;
+    }
+    showToast('Exporten misslyckades: ' + (err && err.message ? err.message : 'okänt fel'));
+}
 
-    const zipBlob = createZipBlob([
-        { name: 'index.html', data: html },
-        { name: 'manifest.json', data: manifest },
-        { name: 'sw.js', data: sw },
-        { name: 'icon-192.png', data: icon192 },
-        { name: 'icon-512.png', data: icon512 }
-    ]);
-    triggerBlobDownload(zipBlob, 'falthandbok_netlify.zip');
-    showToast('Netlify-paket (.zip) nedladdat');
+async function downloadNetlifyZipPackage() {
+    const btn = document.getElementById('btn-download-netlify-zip');
+    const prevText = btn ? btn.textContent : '';
+    try {
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Slår ihop filer och bilder...';
+        }
+        const html = await buildExportedPublicHtml();
+        const manifest = buildManifestJsonString();
+        const sw = buildServiceWorkerString();
+        const icon192 = dataUrlToUint8Array(createAppIconDataUrl(192));
+        const icon512 = dataUrlToUint8Array(createAppIconDataUrl(512));
+
+        const zipBlob = createZipBlob([
+            { name: 'index.html', data: html },
+            { name: 'manifest.json', data: manifest },
+            { name: 'sw.js', data: sw },
+            { name: 'icon-192.png', data: icon192 },
+            { name: 'icon-512.png', data: icon512 }
+        ]);
+        triggerBlobDownload(zipBlob, 'falthandbok_netlify.zip');
+        showToast('Fristående Netlify-paket (.zip) nedladdat');
+    } catch (err) {
+        handleExportError(err);
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = prevText;
+        }
+    }
+}
+
+async function downloadStandaloneHtmlFile() {
+    const btn = document.getElementById('btn-download-mobile-html');
+    const prevText = btn ? btn.textContent : '';
+    try {
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Slår ihop...';
+        }
+        const html = await buildExportedPublicHtml();
+        triggerBlobDownload(new Blob([html], { type: 'text/html;charset=utf-8' }), 'index.html');
+        showToast('Fristående index.html nedladdad');
+    } catch (err) {
+        handleExportError(err);
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = prevText;
+        }
+    }
 }
 
 function renderMobileExportModal() {

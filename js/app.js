@@ -4,12 +4,12 @@
 // FÄRGPALETT FÖR FÄRGFILTER (Ljus bakgrund + ram)
 // ==========================================
 const COLOR_STYLES = {
-    all:  { off: 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200/70', on: 'bg-slate-900 text-white border-slate-900 shadow-sm' },
-    gul:  { off: 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100/70',   on: 'bg-amber-100 text-amber-950 border-amber-500 ring-2 ring-amber-400/40 font-bold' },
-    rosa: { off: 'bg-rose-50 text-rose-900 border-rose-200 hover:bg-rose-100/70',      on: 'bg-rose-100 text-rose-950 border-rose-500 ring-2 ring-rose-400/40 font-bold' },
-    vit:  { off: 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50',         on: 'bg-slate-100 text-slate-950 border-slate-700 ring-2 ring-slate-400/40 font-bold' },
-    bla:  { off: 'bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100/70', on: 'bg-indigo-100 text-indigo-950 border-indigo-500 ring-2 ring-indigo-400/40 font-bold' },
-    gron: { off: 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100/70', on: 'bg-emerald-100 text-emerald-950 border-emerald-500 ring-2 ring-emerald-400/40 font-bold' }
+    all:  { off: 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100', on: 'bg-slate-900 text-white border-slate-900 font-bold' },
+    gul:  { off: 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100', on: 'bg-slate-900 text-white border-slate-900 font-bold' },
+    rosa: { off: 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100', on: 'bg-slate-900 text-white border-slate-900 font-bold' },
+    vit:  { off: 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100', on: 'bg-slate-900 text-white border-slate-900 font-bold' },
+    bla:  { off: 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100', on: 'bg-slate-900 text-white border-slate-900 font-bold' },
+    gron: { off: 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100', on: 'bg-slate-900 text-white border-slate-900 font-bold' }
 };
 
 const LEAF_FALLBACK_SVG = '<svg class="w-7 h-7 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>';
@@ -458,7 +458,7 @@ function updateColorChipStyles() {
         const c = btn.getAttribute('data-color');
         const on = c === activeColor;
         const pair = COLOR_STYLES[c] || COLOR_STYLES.all;
-        btn.className = 'color-chip shrink-0 px-3 py-1 rounded-full text-[11px] border transition-all ' + (on ? pair.on : pair.off);
+        btn.className = 'color-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold border transition-all ' + (on ? pair.on : pair.off);
     });
 }
 
@@ -497,15 +497,44 @@ function buildBadgesHtml(p) {
     return parts.join('');
 }
 
+function hasHighSpreadRisk(p) {
+    return Boolean(p.highSpreadRisk) || p.id === 'parkslide' || p.id === 'parksallat' || p.id === 'syrenslide';
+}
+
+function buildCardFlagStripHtml(p) {
+    const flags = [];
+    if (p.healthWarning) {
+        flags.push('<span class="flag-dot flag-dot--health" title="Hälsovarning" aria-label="Hälsovarning"></span>');
+    }
+    if (hasHighSpreadRisk(p)) {
+        flags.push('<span class="flag-dot flag-dot--spread" title="Extra hög spridningsrisk" aria-label="Spridningsrisk"></span>');
+    }
+    if (p.eu) {
+        flags.push('<span class="flag-dot flag-dot--eu" title="EU-listad art" aria-label="EU-listad"></span>');
+    }
+    if (flags.length === 0) return '';
+    return '<span class="flag-strip">' + flags.join('') + '</span>';
+}
+
+function buildCardKeylineText(p) {
+    if (p.type === 'water') {
+        return p.bloom ? ('Vattenväxt · ' + p.bloom) : 'Vattenväxt';
+    }
+    const parts = [];
+    if (p.height) parts.push(p.height);
+    if (p.bloom) parts.push(p.bloom);
+    return parts.join(' · ') || p.regionText || '';
+}
+
 function renderGrid() {
     const list = getFilteredPlants();
     const grid = document.getElementById('plants-grid');
     document.getElementById('result-count').textContent = 'Visar ' + list.length + ' av ' + PLANTS.length + ' arter';
 
     if (list.length === 0) {
-        grid.innerHTML = '<div class="col-span-full bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-2">'
+        grid.innerHTML = '<div class="col-span-full bg-white border border-slate-200 p-10 text-center space-y-2" style="border-radius:var(--radius-card);border-width:var(--border-w);">'
             + '<div class="text-sm font-bold text-slate-700">Inga arter matchade din sökning</div>'
-            + '<p class="text-xs text-slate-500">Prova att rensa sökordet eller välj "Alla" i filtret.</p>'
+            + '<p class="text-xs text-slate-500 mx-auto">Prova att rensa sökordet eller välj "Alla" i filtret.</p>'
             + '</div>';
         return;
     }
@@ -514,53 +543,37 @@ function renderGrid() {
     list.forEach(function (p) {
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'text-left bg-white hover:bg-slate-50/70 rounded-3xl border ' + (p.healthWarning ? 'border-rose-200' : 'border-slate-200') + ' shadow-sm hover:shadow-md p-4 flex flex-col gap-3 transition-all active:scale-[0.985]';
+        card.className = 'plant-card';
 
         const imgSrc = getPlantMainImageSrc(p);
-        const topRow = document.createElement('div');
-        topRow.className = 'flex items-center gap-3 w-full';
-
-        const thumb = document.createElement('div');
-        thumb.className = 'w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 shrink-0 overflow-hidden flex items-center justify-center';
+        const media = document.createElement('div');
+        media.className = 'plant-card-media';
         if (imgSrc) {
             const im = document.createElement('img');
             im.src = imgSrc;
             im.alt = p.sv;
-            im.className = 'w-full h-full object-cover';
-            im.onerror = function () { thumb.innerHTML = LEAF_FALLBACK_SVG; };
-            thumb.appendChild(im);
+            im.loading = 'lazy';
+            im.onerror = function () { media.innerHTML = LEAF_FALLBACK_SVG; };
+            media.appendChild(im);
         } else {
-            thumb.innerHTML = LEAF_FALLBACK_SVG;
+            media.innerHTML = LEAF_FALLBACK_SVG;
         }
+        card.appendChild(media);
 
-        const info = document.createElement('div');
-        info.className = 'min-w-0 flex-1';
-        info.innerHTML = '<div class="text-base font-extrabold text-slate-800 tracking-tight leading-snug truncate">' + esc(p.sv) + '</div>'
-            + '<div class="text-xs italic text-slate-500 truncate">' + esc(p.lat) + '</div>'
-            + '<div class="text-[11px] text-slate-400 mt-0.5 truncate">' + esc(p.regionText) + '</div>';
+        const body = document.createElement('div');
+        body.className = 'plant-card-body';
 
-        topRow.appendChild(thumb);
-        topRow.appendChild(info);
-        card.appendChild(topRow);
+        const flagHtml = buildCardFlagStripHtml(p);
+        const keyline = buildCardKeylineText(p);
 
-        const badgesHtml = buildBadgesHtml(p);
-        if (badgesHtml) {
-            const badgeRow = document.createElement('div');
-            badgeRow.className = 'flex flex-wrap gap-1';
-            badgeRow.innerHTML = badgesHtml;
-            card.appendChild(badgeRow);
-        }
+        body.innerHTML = ''
+            + '<div class="plant-card-head">'
+            + '  <span class="plant-card-title">' + esc(p.sv) + '</span>'
+            + flagHtml
+            + '</div>'
+            + (keyline ? '<div class="plant-card-keyline">' + esc(keyline) + '</div>' : '');
 
-        const bottom = document.createElement('div');
-        bottom.className = 'text-xs text-slate-600 line-clamp-2 leading-relaxed';
-        bottom.textContent = p.features[0] || '';
-        card.appendChild(bottom);
-
-        const footer = document.createElement('div');
-        footer.className = 'w-full pt-2 mt-auto border-t border-slate-100 flex items-center justify-between text-[11px]';
-        footer.innerHTML = '<span class="font-semibold text-slate-500 truncate">' + esc(p.reportName) + '</span><span class="font-bold text-slate-800 shrink-0">Öppna →</span>';
-        card.appendChild(footer);
-
+        card.appendChild(body);
         card.onclick = function () { openPlantDetail(p.id); };
         grid.appendChild(card);
     });
@@ -992,6 +1005,8 @@ document.getElementById('btn-copy-all-logs').addEventListener('click', function 
 
 // Rapporteringsguide & Export
 document.getElementById('btn-open-report-info').addEventListener('click', function () { openModal('modal-report'); });
+const settingsBtn = document.getElementById('btn-open-settings');
+if (settingsBtn) settingsBtn.addEventListener('click', function () { openModal('modal-settings'); });
 document.getElementById('btn-open-mobile-pack').addEventListener('click', function () {
     renderMobileExportModal();
     openModal('modal-mobile-pack');
@@ -1002,10 +1017,7 @@ document.getElementById('mobile-folder-input').addEventListener('change', functi
     e.target.value = '';
 });
 document.getElementById('btn-download-netlify-zip').addEventListener('click', downloadNetlifyZipPackage);
-document.getElementById('btn-download-mobile-html').addEventListener('click', function () {
-    triggerBlobDownload(new Blob([buildExportedPublicHtml()], { type: 'text/html;charset=utf-8' }), 'index.html');
-    showToast('index.html nedladdad');
-});
+document.getElementById('btn-download-mobile-html').addEventListener('click', downloadStandaloneHtmlFile);
 document.getElementById('btn-download-manifest').addEventListener('click', function () {
     triggerBlobDownload(new Blob([buildManifestJsonString()], { type: 'application/json;charset=utf-8' }), 'manifest.json');
     showToast('manifest.json nedladdad');

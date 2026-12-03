@@ -5,20 +5,24 @@
     --accent-primary: #2F6652;
     --accent-hover: #255241;
     --accent-on: #FCFBF8;
-    --accent-ring: rgba(47, 102, 82, 0.22);
+    --accent-shadow: #1B3D31;
+    --accent-ring: rgba(47, 102, 82, 0.24);
 }
 
 [data-theme="dark"] {
     --accent-primary: #7EC2A8;
     --accent-hover: #93D1B9;
     --accent-on: #121A17;
-    --accent-ring: rgba(126, 194, 168, 0.28);
+    --accent-shadow: #498770;
+    --accent-ring: rgba(126, 194, 168, 0.3);
 }
 
+/* Läsrytm i löptext */
 #detail-body p,
 #modal-report p,
 #modal-scanner p,
 #modal-mobile-pack p,
+#modal-settings p,
 #modal-report li,
 #modal-mobile-pack li {
     line-height: 1.65;
@@ -26,16 +30,17 @@
     text-align: left;
 }
 
+/* Klickbara förväxlingsarter inuti löptext */
 .lookalike-inline {
     display: inline;
     font-weight: 700;
     color: var(--accent-primary);
     background-color: var(--bg-subtle);
     border-bottom: 1.5px dashed var(--accent-primary);
-    border-radius: 6px;
-    padding: 0.08rem 0.35rem;
+    border-radius: 3px;
+    padding: 0.06rem 0.32rem;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.14s ease;
 }
 .lookalike-inline:hover {
     background-color: var(--bg-subtle-hover);
@@ -52,11 +57,234 @@
 }
 
 /* ==========================================
-   TAILWIND-BRYGGA (inkl. JS-renderade kort & chips)
+   VÄXTKORT ("LAGOM" – FYRKANTIG TAKTIL TRYCKSAK)
+=========================================== */
+.app-container {
+    width: 100%;
+    max-width: 64rem; /* 1024px – ger luft för 2–3 kolumner */
+    margin-left: auto;
+    margin-right: auto;
+    transition: max-width 0.18s ease;
+}
+.app-container[data-cols="1"] { max-width: 40rem; }
+.app-container[data-cols="2"] { max-width: 54rem; }
+.app-container[data-cols="3"] { max-width: 68rem; }
+.app-container[data-cols="4"] { max-width: 80rem; }
+
+#plants-grid {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+    #plants-grid[data-cols="auto"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+    #plants-grid[data-cols="auto"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#plants-grid[data-cols="1"] { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+#plants-grid[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#plants-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#plants-grid[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.plant-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background-color: var(--bg-surface);
+    border: var(--border-w) solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    box-shadow: var(--tactile-shadow);
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    transition: border-color 0.14s ease, transform 0.08s ease, box-shadow 0.08s ease;
+}
+.plant-card:hover {
+    border-color: var(--border-strong);
+}
+.plant-card:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 var(--shadow-hard);
+}
+
+.plant-card-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: var(--bg-subtle);
+    border-bottom: var(--border-w) solid var(--border-hairline);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.plant-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+}
+.plant-card:hover .plant-card-media img {
+    transform: scale(1.03);
+}
+
+.plant-card-body {
+    padding: 0.78rem 0.9rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    flex: 1;
+}
+
+.plant-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.plant-card-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--text-primary);
+    letter-spacing: -0.005em;
+    min-width: 0;
+}
+
+.plant-card-keyline {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Textfri färgkodning på korten */
+.flag-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-top: 3px;
+    flex-shrink: 0;
+}
+.flag-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    border: 1.5px solid rgba(0, 0, 0, 0.22);
+    display: inline-block;
+    flex-shrink: 0;
+}
+[data-theme="dark"] .flag-dot {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+.flag-dot--health { background-color: var(--state-wrong); }
+.flag-dot--spread { background-color: var(--state-hint); }
+.flag-dot--eu     { background-color: var(--tag-eu); }
+
+/* Diskret färgkod-legend ovanför listan */
+.legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+}
+.legend-item .flag-dot {
+    width: 9px;
+    height: 9px;
+}
+
+/* Kompakt anpassning när man väljer många kolumner på smala skärmar */
+@media (max-width: 639px) {
+    #plants-grid[data-cols="2"],
+    #plants-grid[data-cols="3"],
+    #plants-grid[data-cols="4"] {
+        gap: 0.55rem;
+    }
+    #plants-grid[data-cols="2"] .plant-card-body { padding: 0.58rem 0.65rem 0.65rem; }
+    #plants-grid[data-cols="2"] .plant-card-title { font-size: 0.92rem; }
+    #plants-grid[data-cols="2"] .plant-card-keyline { font-size: 0.75rem; }
+
+    #plants-grid[data-cols="3"] .plant-card-body,
+    #plants-grid[data-cols="4"] .plant-card-body { padding: 0.45rem 0.5rem 0.5rem; }
+    #plants-grid[data-cols="3"] .plant-card-title,
+    #plants-grid[data-cols="4"] .plant-card-title { font-size: 0.8rem; }
+    #plants-grid[data-cols="3"] .plant-card-keyline,
+    #plants-grid[data-cols="4"] .plant-card-keyline { display: none; }
+    #plants-grid[data-cols="3"] .flag-dot,
+    #plants-grid[data-cols="4"] .flag-dot { width: 8px; height: 8px; }
+}
+
+/* ==========================================
+   INSTÄLLNINGSKONTROLLER (KOLUMNER & TEMA)
+=========================================== */
+.segmented-grid {
+    display: grid;
+    gap: 0.45rem;
+}
+.segmented-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.segmented-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.seg-btn {
+    min-height: 44px;
+    padding: 0.5rem 0.6rem;
+    border-radius: var(--radius-control);
+    border: var(--border-w) solid var(--border-hairline);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: var(--tactile-shadow-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.08s ease;
+}
+.seg-btn:hover {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+}
+.seg-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+.seg-btn.is-active {
+    background-color: var(--accent-primary);
+    color: var(--accent-on);
+    border-color: var(--accent-shadow);
+    box-shadow: 0 2px 0 0 var(--accent-shadow);
+}
+
+/* Färgfilter-prickar inuti fyrkantiga filterchips */
+.color-swatch-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   TAILWIND-BRYGGA (Taktil Trycksak i alla modaler)
 =========================================== */
 header {
     background-color: var(--bg-surface-alpha) !important;
-    border-color: var(--border-hairline) !important;
+    border-bottom: var(--border-w) solid var(--border-hairline) !important;
 }
 
 .bg-white,
@@ -102,10 +330,27 @@ header {
     box-shadow: var(--modal-shadow) !important;
 }
 
+/* Fyrkantiga hörn i linje med Taktil Trycksak */
 .rounded-3xl,
 .rounded-2xl { border-radius: var(--radius-card) !important; }
-.rounded-xl { border-radius: var(--radius-control) !important; }
+.rounded-t-3xl {
+    border-top-left-radius: var(--radius-card) !important;
+    border-top-right-radius: var(--radius-card) !important;
+}
+.rounded-xl,
+.rounded-lg,
+.rounded-md { border-radius: var(--radius-control) !important; }
+.rounded-full:not(#lightbox-prev):not(#lightbox-next) { border-radius: var(--radius-pill) !important; }
 
+/* Vänsterlist (signaturdetalj) på status- och infokort i detaljvy & guide */
+#detail-body .bg-rose-50,
+#detail-body .bg-amber-50,
+#detail-body .bg-indigo-50,
+#detail-body .bg-sky-50 {
+    border-left-width: 4px !important;
+}
+
+/* Textfärger (skyddar mörka fotovyer) */
 body :is(.text-slate-950, .text-slate-900, .text-slate-800):not(#modal-lightbox *):not(#scan-live-box *):not(#install-banner *):not(#toast *) {
     color: var(--text-primary) !important;
 }
@@ -116,26 +361,58 @@ body :is(.text-slate-400, .text-slate-300):not(#modal-lightbox *):not(#scan-live
     color: var(--text-muted) !important;
 }
 
+/* Aktiva knappar, skannerknapp, GPS & chips */
 .bg-slate-900:not(#scan-live-box):not(#install-banner):not(#toast) {
     background-color: var(--accent-primary) !important;
-    border-color: var(--accent-primary) !important;
+    border-color: var(--accent-shadow) !important;
     color: var(--accent-on) !important;
+    box-shadow: var(--tactile-shadow-accent) !important;
 }
 .bg-slate-900:not(#scan-live-box):not(#install-banner):not(#toast):hover {
     background-color: var(--accent-hover) !important;
-    border-color: var(--accent-hover) !important;
 }
 .border-slate-900 {
-    border-color: var(--accent-primary) !important;
+    border-color: var(--accent-shadow) !important;
 }
 
+/* Taktila filter- och färgchips */
+.filter-chip,
+.color-chip,
+.trait-chip {
+    border-width: var(--border-w) !important;
+    border-radius: var(--radius-control) !important;
+    box-shadow: var(--tactile-shadow-sm);
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.08s ease !important;
+}
+.filter-chip:active,
+.color-chip:active,
+.trait-chip:active {
+    transform: translateY(2px);
+    box-shadow: none !important;
+}
+
+/* Loggknapp i header med taktil kant */
+#btn-open-log {
+    border-width: var(--border-w) !important;
+    border-radius: var(--radius-control) !important;
+    box-shadow: var(--tactile-shadow-sm) !important;
+}
+#btn-open-log:active {
+    transform: translateY(2px);
+    box-shadow: none !important;
+}
+
+/* Toast & installationsbanner */
 #toast {
     background-color: var(--text-primary) !important;
     color: var(--bg-canvas) !important;
+    border: var(--border-w) solid var(--text-primary);
+    border-radius: var(--radius-control) !important;
 }
 #install-banner {
     background-color: var(--accent-primary) !important;
     color: var(--accent-on) !important;
+    border-bottom: var(--border-w) solid var(--accent-shadow);
 }
 #install-banner-text,
 #btn-banner-dismiss {
@@ -147,12 +424,14 @@ body :is(.text-slate-400, .text-slate-300):not(#modal-lightbox *):not(#scan-live
     border-radius: var(--radius-control) !important;
 }
 
+/* Fotomärken ovanpå bilder ("CC0", "Tryck för helskärm", radera-kryss) */
 .bg-slate-900\/70,
 .bg-slate-900\/75 {
-    background-color: rgba(24, 26, 29, 0.8) !important;
+    background-color: rgba(24, 26, 29, 0.84) !important;
     color: #FCFBF8 !important;
 }
 
+/* Semantiska status- och filtertoner */
 .bg-rose-50, .bg-rose-100, .bg-rose-100\/70, .bg-rose-100\/80 {
     background-color: var(--state-wrong-bg) !important;
 }
@@ -185,7 +464,7 @@ body :is(.text-slate-400, .text-slate-300):not(#modal-lightbox *):not(#scan-live
 .border-amber-200 { border-color: var(--state-hint-border) !important; }
 .border-amber-500 { border-color: var(--state-hint) !important; }
 .text-amber-800, .text-amber-900, .text-amber-950 {
-    color: var(--state-hint) !important;
+    color: var(--state-hint-text) !important;
 }
 
 .bg-indigo-50, .bg-indigo-100, .bg-indigo-100\/70, .bg-indigo-100\/80 {
@@ -205,11 +484,12 @@ body :is(.text-slate-400, .text-slate-300):not(#modal-lightbox *):not(#scan-live
 .border-sky-200 { border-color: var(--tag-water-border) !important; }
 .text-sky-800, .text-sky-900, .text-sky-900\/80 { color: var(--tag-water) !important; }
 
+/* Aktiva filter-chips har alltid högst prioritet */
 .filter-chip.bg-slate-900,
 .color-chip.bg-slate-900,
 .trait-chip.bg-slate-900 {
     background-color: var(--accent-primary) !important;
-    border-color: var(--accent-primary) !important;
+    border-color: var(--accent-shadow) !important;
     color: var(--accent-on) !important;
 }
 .filter-chip.bg-rose-700 {
@@ -223,6 +503,7 @@ body :is(.text-slate-400, .text-slate-300):not(#modal-lightbox *):not(#scan-live
     color: var(--accent-on) !important;
 }
 
+/* Mörka medievyer */
 #modal-lightbox { background-color: rgba(18, 20, 23, 0.96) !important; }
 #scan-live-box { background-color: #14171A !important; }
 
@@ -253,10 +534,10 @@ img, video, canvas, iframe, embed, object { max-width: 100%; }
     html body .text-\[11px\],
     html body .text-xs.uppercase { font-size: 0.8125rem; line-height: 1.4; }
 
-    html body :is(button:not(.lookalike-inline), a, label, input, select, textarea, .input-clean) { font-size: 1rem; }
+    html body :is(button:not(.lookalike-inline):not(.plant-card), a, label, input, select, textarea, .input-clean) { font-size: 1rem; }
     html body .lookalike-inline { font-size: inherit; }
 
-    html body button:not(.lookalike-inline),
+    html body button:not(.lookalike-inline):not(.plant-card),
     html body a.btn-clean,
     html body a.btn-secondary,
     html body label.btn-clean,
@@ -266,7 +547,7 @@ img, video, canvas, iframe, embed, object { max-width: 100%; }
     html body input:not([type="file"]):not([type="checkbox"]):not([type="radio"]) {
         min-height: 46px;
     }
-    html body button:not(.lookalike-inline),
+    html body button:not(.lookalike-inline):not(.plant-card),
     html body a.btn-clean,
     html body a.btn-secondary,
     html body label.cursor-pointer { min-width: 46px; }
@@ -274,7 +555,7 @@ img, video, canvas, iframe, embed, object { max-width: 100%; }
     html body .icon-btn { width: 2.85rem; height: 2.85rem; }
     html body .filter-chip,
     html body .color-chip,
-    html body .trait-chip { padding-left: 0.95rem; padding-right: 0.95rem; }
+    html body .trait-chip { padding-left: 0.9rem; padding-right: 0.9rem; }
     html body .lookalike-inline { padding: 0.2rem 0.38rem; }
 
     html body #toast { left: 1rem; right: 1rem; bottom: 1rem; max-width: calc(100vw - 2rem); }

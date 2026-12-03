@@ -657,6 +657,9 @@ const PLANTS = [
     }
 ];
 
+// ==========================================
+// DYNTAXA TAXON-ID (direktlänk till Artportalen mobilrapportering)
+// ==========================================
 const PLANT_TAXON_IDS = {
     blomsterlupin: 221248,
     gudatrad: 222201,

@@ -26,7 +26,7 @@
 
     <!-- INSTALLATIONSBANNER -->
     <div id="install-banner" class="bg-slate-900 text-white px-4 py-2.5 hidden">
-        <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+        <div class="app-container flex items-center justify-between gap-3">
             <div id="install-banner-text" class="text-xs leading-snug text-slate-200">Installera Fälthandboken på mobilen för offline-läge i fält.</div>
             <div class="flex items-center gap-2 shrink-0">
                 <button type="button" id="btn-banner-install" class="px-3.5 py-1.5 rounded-xl bg-white text-slate-900 text-xs font-extrabold active:scale-95 transition-transform">
@@ -39,22 +39,33 @@
 
     <!-- TOPPNAVIGERING -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 relative">
-        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+        <div class="app-container flex items-center justify-between gap-2">
             <div class="min-w-0">
-                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Fälthandbok</div>
+                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Fälthandbok</div>
                 <h1 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight truncate">Invasiva växter</h1>
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="btn-toggle-theme" class="icon-btn text-base" title="Växla ljust/mörkt läge" aria-label="Växla ljust och mörkt läge">🌙</button>
-                <button type="button" id="btn-open-scanner" class="icon-btn bg-slate-900 border-slate-900 text-white hover:bg-slate-800 text-base" title="Skanna växt med kamera" aria-label="Skanna växt">📷</button>
+                <button type="button" id="btn-open-scanner" class="icon-btn bg-slate-900 border-slate-900 text-white hover:bg-slate-800" title="Skanna växt med kamera" aria-label="Skanna växt">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                </button>
+                <button type="button" id="btn-toggle-theme" class="icon-btn" title="Växla ljust/mörkt läge" aria-label="Växla ljust och mörkt läge">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
                 <div class="hidden sm:flex items-center gap-1.5">
-                    <button type="button" id="btn-open-log" class="h-10 px-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 shadow-sm text-xs font-bold text-slate-700 flex items-center gap-1.5 active:scale-95 transition-all" title="Mina sparade fältfynd" aria-label="Mina sparade fältfynd">
-                        <span class="text-sm">📌</span>
+                    <button type="button" id="btn-open-log" class="h-[2.6rem] px-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-all" title="Mina sparade fältfynd" aria-label="Mina sparade fältfynd">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                         <span id="log-count-badge" class="font-mono-tech text-[11px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded-md">0</span>
                     </button>
-                    <button type="button" id="btn-open-report-info" class="icon-btn text-sm" title="Rapporteringsguide" aria-label="Rapporteringsguide">📣</button>
-                    <button type="button" id="btn-open-mobile-pack" class="icon-btn text-sm" title="Förbered bilder &amp; exportera för Netlify" aria-label="Förbered för mobil">📦</button>
+                    <button type="button" id="btn-open-report-info" class="icon-btn" title="Rapporteringsguide" aria-label="Rapporteringsguide">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                    </button>
+                    <button type="button" id="btn-open-settings" class="icon-btn" title="Inställningar" aria-label="Inställningar">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                    <button type="button" id="btn-open-mobile-pack" class="icon-btn" title="Förbered bilder &amp; exportera för Netlify" aria-label="Förbered för mobil">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+                    </button>
                 </div>
                 <button type="button" id="btn-mobile-nav" class="icon-btn sm:hidden text-slate-700 relative" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobile-nav-panel">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
@@ -63,17 +74,39 @@
         </div>
 
         <nav id="mobile-nav-panel" class="sm:hidden absolute left-0 right-0 top-full bg-white border-b border-slate-200 shadow-lg px-4 py-2" aria-label="Meny" hidden="">
-            <ul class="max-w-3xl mx-auto divide-y divide-slate-100">
-                <li><button type="button" data-mobile-nav-target="btn-open-log" class="w-full flex items-center gap-3 py-3 text-left font-bold text-slate-800"><span aria-hidden="true">📌</span><span class="flex-1">Mina fältfynd</span><span id="mobile-nav-log-count" class="font-mono-tech bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">0</span></button></li>
-                <li><button type="button" data-mobile-nav-target="btn-open-report-info" class="w-full flex items-center gap-3 py-3 text-left font-bold text-slate-800"><span aria-hidden="true">📣</span><span class="flex-1">Rapporteringsguide</span></button></li>
-                <li id="mobile-nav-pack-item"><button type="button" data-mobile-nav-target="btn-open-mobile-pack" class="w-full flex items-center gap-3 py-3 text-left font-bold text-slate-800"><span aria-hidden="true">📦</span><span class="flex-1">Förbered för mobil</span></button></li>
+            <ul class="app-container divide-y divide-slate-100">
+                <li>
+                    <button type="button" data-mobile-nav-target="btn-open-log" class="w-full flex items-center gap-3 py-3 text-left font-bold text-slate-800">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span class="flex-1">Mina fältfynd</span>
+                        <span id="mobile-nav-log-count" class="font-mono-tech bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" data-mobile-nav-target="btn-open-report-info" class="w-full flex items-center gap-3 py-3 text-left font-bold text-slate-800">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                        <span class="flex-1">Rapporteringsguide</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" data-mobile-nav-target="btn-open-settings" class="w-full flex items-center gap-3 py-3 text-left font-bold text-slate-800">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span class="flex-1">Inställningar</span>
+                    </button>
+                </li>
+                <li id="mobile-nav-pack-item">
+                    <button type="button" data-mobile-nav-target="btn-open-mobile-pack" class="w-full flex items-center gap-3 py-3 text-left font-bold text-slate-800">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+                        <span class="flex-1">Förbered för mobil</span>
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
 
     <!-- SÖK & SNABBFILTER -->
     <section class="bg-white border-b border-slate-200 px-4 py-4">
-        <div class="max-w-3xl mx-auto space-y-3">
+        <div class="app-container space-y-3">
             <div class="relative">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"></circle>
@@ -83,32 +116,37 @@
                 <button type="button" id="btn-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700 px-1.5 py-0.5 rounded-md" aria-label="Rensa sökning">✕</button>
             </div>
 
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="main-filters">
-                <button type="button" data-filter="all" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900 shadow-sm transition-all">Alla</button>
-                <button type="button" data-filter="warning" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100/80 transition-all">Hälsovarning</button>
-                <button type="button" data-filter="eu" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100/80 transition-all">EU-listad</button>
-                <button type="button" data-filter="land" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/80 transition-all">Landväxter</button>
-                <button type="button" data-filter="water" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/80 transition-all">Vattenväxter</button>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="main-filters">
+                <button type="button" data-filter="all" class="filter-chip shrink-0 px-3 py-1.5 text-xs font-bold bg-slate-900 text-white border border-slate-900">Alla</button>
+                <button type="button" data-filter="warning" class="filter-chip shrink-0 px-3 py-1.5 text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">Hälsovarning</button>
+                <button type="button" data-filter="eu" class="filter-chip shrink-0 px-3 py-1.5 text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">EU-listad</button>
+                <button type="button" data-filter="land" class="filter-chip shrink-0 px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Landväxter</button>
+                <button type="button" data-filter="water" class="filter-chip shrink-0 px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Vattenväxter</button>
             </div>
 
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="color-filters">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="color-filters">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Blomfärg:</span>
-                <button type="button" data-color="all" class="color-chip shrink-0 px-3 py-1 rounded-full text-[11px] border transition-all bg-slate-900 text-white border-slate-900 shadow-sm">Alla</button>
-                <button type="button" data-color="gul" class="color-chip shrink-0 px-3 py-1 rounded-full text-[11px] border transition-all bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100/70">Gul</button>
-                <button type="button" data-color="rosa" class="color-chip shrink-0 px-3 py-1 rounded-full text-[11px] border transition-all bg-rose-50 text-rose-900 border-rose-200 hover:bg-rose-100/70">Rosa</button>
-                <button type="button" data-color="vit" class="color-chip shrink-0 px-3 py-1 rounded-full text-[11px] border transition-all bg-white text-slate-700 border-slate-300 hover:bg-slate-50">Vit</button>
-                <button type="button" data-color="bla" class="color-chip shrink-0 px-3 py-1 rounded-full text-[11px] border transition-all bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100/70">Blå / Lila</button>
-                <button type="button" data-color="gron" class="color-chip shrink-0 px-3 py-1 rounded-full text-[11px] border transition-all bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100/70">Grön / Träd</button>
+                <button type="button" data-color="all" class="color-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] border bg-slate-900 text-white border-slate-900">Alla</button>
+                <button type="button" data-color="gul" class="color-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] border bg-white text-slate-700 border-slate-200"><span class="color-swatch-dot" style="background:#D9A438;"></span>Gul</button>
+                <button type="button" data-color="rosa" class="color-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] border bg-white text-slate-700 border-slate-200"><span class="color-swatch-dot" style="background:#C96578;"></span>Rosa</button>
+                <button type="button" data-color="vit" class="color-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] border bg-white text-slate-700 border-slate-200"><span class="color-swatch-dot" style="background:#FAF8F4;"></span>Vit</button>
+                <button type="button" data-color="bla" class="color-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] border bg-white text-slate-700 border-slate-200"><span class="color-swatch-dot" style="background:#5E6EB2;"></span>Blå / Lila</button>
+                <button type="button" data-color="gron" class="color-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] border bg-white text-slate-700 border-slate-200"><span class="color-swatch-dot" style="background:#3F7A5B;"></span>Grön / Träd</button>
             </div>
         </div>
     </section>
 
     <!-- HUVUDLISTA -->
-    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-3">
-        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-            <span id="result-count" class="font-semibold">Visar 21 av 21 arter</span>
+    <main id="main-container" data-cols="auto" class="flex-1 app-container px-4 py-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+            <span id="result-count" class="text-xs font-semibold text-slate-400">Visar 21 av 21 arter</span>
+            <div class="legend-strip" aria-label="Förklaring av färgmarkeringar på korten">
+                <span class="legend-item"><span class="flag-dot flag-dot--health" aria-hidden="true"></span>Hälsovarning</span>
+                <span class="legend-item"><span class="flag-dot flag-dot--spread" aria-hidden="true"></span>Spridningsrisk</span>
+                <span class="legend-item"><span class="flag-dot flag-dot--eu" aria-hidden="true"></span>EU-listad</span>
+            </div>
         </div>
-        <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        <div id="plants-grid" data-cols="auto"></div>
     </main>
 
     <!-- MODAL 1: DETALJVY -->
@@ -174,8 +212,8 @@
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs font-bold text-slate-700">Plats &amp; GPS</span>
                             <div class="flex flex-wrap items-center gap-1.5 max-w-full">
-                                <button type="button" id="btn-clear-gps" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold active:scale-95 transition-all max-w-full">Rensa</button>
-                                <button type="button" id="btn-get-gps" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold active:scale-95 transition-all max-w-full">Markera GPS</button>
+                                <button type="button" id="btn-clear-gps" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition-all max-w-full">Rensa</button>
+                                <button type="button" id="btn-get-gps" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition-all max-w-full">Markera GPS</button>
                             </div>
                         </div>
                         <div id="log-gps-status" class="font-mono-tech text-[11px] text-slate-500 break-words">Inga koordinater markerade ännu.</div>
@@ -289,16 +327,16 @@
             </div>
             <div class="p-5 overflow-y-auto space-y-3 text-xs text-slate-600 leading-relaxed">
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
-                    <div class="font-bold text-slate-800 text-sm">Landväxter – invasivaarter.nu</div>
-                    <p>Kräver foto för säker artbestämning. Dålig täckning i fält? Spara fyndet med foto och GPS under <b>Fältfynd</b> (nålikonen uppe till höger) och skicka in när du har mottagning. Via <b>Artportalen</b> behövs konto men inget fotokrav.</p>
-                    <div class="flex gap-2 pt-1">
+                    <div class="font-bold text-slate-800 text-sm">Direkt till Artportalen (med konto)</div>
+                    <p>Knappen <b>Artportalen ↗</b> inne på varje växt skickar dig direkt till SLU:s mobilrapportering med rätt växt förvald. Dålig täckning i fält? Spara fyndet under <b>Mina fältfynd</b> först.</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
                         <a href="https://www.invasivaarter.nu/" target="_blank" rel="noopener noreferrer" class="btn-clean text-[11px] py-2 px-3">invasivaarter.nu ↗</a>
                         <a href="https://www.artportalen.se/" target="_blank" rel="noopener noreferrer" class="btn-secondary text-[11px] py-2 px-3">Artportalen ↗</a>
                     </div>
                 </div>
                 <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-3.5 space-y-1.5">
-                    <div class="font-bold text-sky-900 text-sm">Vattenväxter – Rappen</div>
-                    <p class="text-sky-900/80">Vattenlevande växter (Kabomba, Sjögull, Smal vattenpest och Sydfyrling) rapporteras till <b>Rappen</b> (Havs- och vattenmyndigheten).</p>
+                    <div class="font-bold text-sky-900 text-sm">Vattenväxter utan konto – Rappen</div>
+                    <p class="text-sky-900/80">Saknar du Artportalen-konto kan vattenlevande växter (Kabomba, Sjögull, Smal vattenpest, Vattenpest och Sydfyrling) rapporteras direkt till <b>Rappen</b> (Havs- och vattenmyndigheten).</p>
                     <a href="https://rappen.nu/" target="_blank" rel="noopener noreferrer" class="btn-clean text-[11px] py-2 px-3 mt-1">Öppna Rappen ↗</a>
                 </div>
                 <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-1">
@@ -320,7 +358,76 @@
         </div>
     </div>
 
-    <!-- MODAL 7: FÖRBERED BILDER & EXPORTERA -->
+    <!-- MODAL 7: INSTÄLLNINGAR (KOLUMNER, TEMA, LÄSLÄGE & FÄRGKODNING) -->
+    <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden animate-pop">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
+                <div>
+                    <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Anpassa visning</div>
+                    <h2 class="text-lg font-extrabold text-slate-800 tracking-tight">Inställningar</h2>
+                </div>
+                <button type="button" data-close-modal="modal-settings" class="icon-btn text-slate-500 font-bold" aria-label="Stäng">✕</button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4 flex-1 bg-slate-50/50">
+                <!-- Kolumnval -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                    <div>
+                        <div class="text-sm font-extrabold text-slate-800">Antal kolumner</div>
+                        <p class="text-xs text-slate-500 mt-0.5">Välj hur många växtkort som visas i bredd. Auto anpassar automatiskt efter skärmstorlek.</p>
+                    </div>
+                    <div class="segmented-grid segmented-grid--5" role="group" aria-label="Antal kolumner">
+                        <button type="button" class="seg-btn is-active" data-setting-cols="auto">Auto</button>
+                        <button type="button" class="seg-btn font-mono-tech" data-setting-cols="1">1</button>
+                        <button type="button" class="seg-btn font-mono-tech" data-setting-cols="2">2</button>
+                        <button type="button" class="seg-btn font-mono-tech" data-setting-cols="3">3</button>
+                        <button type="button" class="seg-btn font-mono-tech" data-setting-cols="4">4</button>
+                    </div>
+                </div>
+
+                <!-- Färgtema -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                    <div class="text-sm font-extrabold text-slate-800">Färgtema</div>
+                    <div class="segmented-grid segmented-grid--2" role="group" aria-label="Färgtema">
+                        <button type="button" class="seg-btn" data-setting-theme="light">Ljust (Papper)</button>
+                        <button type="button" class="seg-btn" data-setting-theme="dark">Mörkt (Skiffer)</button>
+                    </div>
+                </div>
+
+                <!-- Extra luftig text -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                    <div>
+                        <div class="text-sm font-extrabold text-slate-800">Textavstånd</div>
+                        <p class="text-xs text-slate-500 mt-0.5">Ökar bokstavs- och radavstånd i beskrivningar för extra lugn läsning.</p>
+                    </div>
+                    <div class="segmented-grid segmented-grid--2" role="group" aria-label="Textavstånd">
+                        <button type="button" class="seg-btn is-active" data-setting-dyslexia="0">Standard</button>
+                        <button type="button" class="seg-btn" data-setting-dyslexia="1">Extra luftig</button>
+                    </div>
+                </div>
+
+                <!-- Färgkodning förklaring -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                    <div class="text-sm font-extrabold text-slate-800">Färgmarkeringar på växtkorten</div>
+                    <div class="space-y-2 text-xs text-slate-600">
+                        <div class="flex items-center gap-2.5">
+                            <span class="flag-dot flag-dot--health" aria-hidden="true"></span>
+                            <span><b class="text-slate-800">Röd</b> – Hälsovarning (t.ex. brännskador eller allergi)</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="flag-dot flag-dot--spread" aria-hidden="true"></span>
+                            <span><b class="text-slate-800">Gul</b> – Extra hög spridningsrisk via rot- eller stamdelar</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="flag-dot flag-dot--eu" aria-hidden="true"></span>
+                            <span><b class="text-slate-800">Blå</b> – EU-listad invasiv främmande art</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 8: FÖRBERED BILDER & EXPORTERA -->
     <div id="modal-mobile-pack" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4 hidden">
         <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden animate-pop">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
@@ -356,7 +463,7 @@
                 <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
                     <div class="text-sm font-extrabold text-slate-800">2. Ladda ner färdigt paket</div>
                     <button type="button" id="btn-download-netlify-zip" class="btn-clean w-full text-xs sm:text-sm py-3">Ladda ner färdigt Netlify-paket (.zip)</button>
-                    <p class="text-[11px] text-slate-500 leading-relaxed">Innehåller allt som behövs för installation i Chrome och offline-läge (<span class="font-mono-tech">index.html</span>, <span class="font-mono-tech">manifest.json</span>, <span class="font-mono-tech">sw.js</span>, app-ikoner). Admin-knappen döljs automatiskt i den publika versionen.</p>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">Slår automatiskt ihop all CSS, JavaScript och samtliga inbakade växtbilder till en enda fristående <span class="font-mono-tech">index.html</span> tillsammans med <span class="font-mono-tech">manifest.json</span>, <span class="font-mono-tech">sw.js</span> och app-ikoner. Admin-knappen döljs automatiskt i den publika versionen.</p>
                     <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
                         <button type="button" id="btn-download-mobile-html" class="btn-secondary text-[11px] py-2 flex-1">Endast index.html</button>
                         <button type="button" id="btn-download-manifest" class="btn-secondary text-[11px] py-2">manifest.json</button>
