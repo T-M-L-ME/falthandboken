@@ -711,8 +711,14 @@ function openPlantDetail(plantId) {
     document.getElementById('detail-phonetic').textContent = p.phonetic;
 
     const reportLink = document.getElementById('detail-btn-report-link');
-    reportLink.href = p.reportUrl;
-    reportLink.textContent = p.type === 'water' ? 'Rappen ↗' : 'invasivaarter.nu ↗';
+    const taxonId = p.taxonId || (typeof PLANT_TAXON_IDS !== 'undefined' ? PLANT_TAXON_IDS[p.id] : null);
+    if (p.type === 'land' && taxonId) {
+        reportLink.href = 'https://rapportera.artfakta.se/taxon/' + taxonId;
+        reportLink.textContent = 'Artportalen ↗';
+    } else {
+        reportLink.href = p.reportUrl;
+        reportLink.textContent = p.type === 'water' ? 'Rappen ↗' : 'invasivaarter.nu ↗';
+    }
 
     const body = document.getElementById('detail-body');
     body.innerHTML = '';
