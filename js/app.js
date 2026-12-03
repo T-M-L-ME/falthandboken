@@ -712,7 +712,7 @@ function openPlantDetail(plantId) {
 
     const reportLink = document.getElementById('detail-btn-report-link');
     const taxonId = p.taxonId || (typeof PLANT_TAXON_IDS !== 'undefined' ? PLANT_TAXON_IDS[p.id] : null);
-    if (p.type === 'land' && taxonId) {
+    if (taxonId) {
         reportLink.href = 'https://rapportera.artfakta.se/taxon/' + taxonId;
         reportLink.textContent = 'Artportalen ↗';
     } else {
