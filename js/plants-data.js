@@ -759,7 +759,7 @@ const PLANTS = [
         type: 'land',
         regionText: 'Södra & mellersta Sverige (+ östkusten & Jämtland)',
         eu: false,
-        euNote: 'Nationellt förtecknad i Sverige sedan 2026-05-15.',
+        euNote: '',
         healthWarning: '',
         healthLink: '',
         spreadWarning: 'Sprids mycket effektivt med tusentals vindspridda frön per planta samt med grunda jordstammar (rhizom) och jordtransporter.',
