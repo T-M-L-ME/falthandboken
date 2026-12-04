@@ -1,4 +1,4 @@
-const CACHE_NAME = 'falthandbok-v8';
+const CACHE_NAME = 'falthandbok-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
