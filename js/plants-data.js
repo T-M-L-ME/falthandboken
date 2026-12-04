@@ -288,7 +288,7 @@ const PLANTS = [
         image: 'vaxter/parkslide.jpg',
         type: 'land',
         regionText: 'Stora delar av Sverige',
-        eu: false,
+        eu: true,
         euNote: '',
         healthWarning: '',
         healthLink: '',
@@ -654,6 +654,132 @@ const PLANTS = [
             { label: 'Fyrling', query: 'Fyrling Crassula aquatica', match: 'fyrling' },
             { label: 'Lånkar', query: 'Lånke Callitriche', match: 'Lånkar' }
         ]
+    },
+    {
+        id: 'musselblomma',
+        sv: 'Musselblomma',
+        lat: 'Pistia stratiotes',
+        phonetic: '[pis-ti-a stra-ti-o-tes]',
+        image: 'vaxter/musselblomma.jpg',
+        type: 'water',
+        regionText: 'Tillfälliga fynd (södra & mellersta Sverige)',
+        eu: true,
+        euNote: 'EU-listad – förbjudet att sprida, ha, sälja eller importera.',
+        healthWarning: '',
+        healthLink: '',
+        spreadWarning: 'Förökar sig mycket snabbt med vegetativa skott och växtfragment. Kan under varma somrar snabbt täcka hela dammar och sakta rinnande vatten.',
+        colors: ['gron', 'vit'],
+        traits: ['low', 'water'],
+        height: 'Flytrosett (upp till 30 cm bred)',
+        bloom: 'Sommar (oansenlig)',
+        reportName: 'Rappen (vattenlevande arter)',
+        reportUrl: 'https://rappen.nu/',
+        features: [
+            'Fritt flytande sötvattenväxt i ljusgröna, salladslika bladrosetter (upp till 30 cm breda).',
+            'Tjocka, TÄTHÅRIGA och parallellnerviga blad som är bredast mot den trubbiga spetsen.',
+            'Långa, hängande, fjäderlika rötter under vattenytan; oansenliga vitgröna blommor i bladvecken.'
+        ],
+        habitat: 'Näringsrika sjöar, dammar och långsamflytande vattendrag. Sprids främst via tömda akvarier och trädgårdsdammar (såld som "vattensallad").',
+        lookalikes: 'Liknar inga inhemska flytväxter i storlek, men små exemplar kan förväxlas med dyblad (Hydrocharis morsus-ranae, släta njurformade blad) eller vattenhyacint (Eichhornia crassipes, blanka blad med uppsvällda bladskaft).',
+        lookalikeSpecies: [
+            { label: 'Dyblad', query: 'Dyblad Hydrocharis morsus-ranae', match: 'dyblad' },
+            { label: 'Vattenhyacint', query: 'Vattenhyacint Eichhornia crassipes', match: 'vattenhyacint' }
+        ]
+    },
+    {
+        id: 'jatteslide',
+        sv: 'Jätteslide',
+        lat: 'Reynoutria sachalinensis',
+        phonetic: '[rej-no-tri-a sa-ka-li-nen-sis]',
+        image: 'vaxter/jatteslide.jpg',
+        type: 'land',
+        regionText: 'Götaland, Svealand & Norrlandskusten',
+        eu: true,
+        euNote: 'EU-listad sedan 2025-08-07 – förbjudet att sprida, transportera, sälja eller odla.',
+        highSpreadRisk: true,
+        healthWarning: '',
+        healthLink: '',
+        spreadWarning: 'EXTREM SPRIDNINGSRISK! Kraftiga jordstammar sprider sig flera meter och minsta rot- eller stamfragment ger nya plantor. Flytta aldrig jordmassor och lägg aldrig i vanlig kompost!',
+        colors: ['vit', 'gron'],
+        traits: ['tall'],
+        height: '2–4 m',
+        bloom: 'Aug–okt',
+        reportName: 'invasivaarter.nu / Artportalen',
+        reportUrl: 'https://www.invasivaarter.nu/',
+        features: [
+            'Flerårig, mycket storväxt bambuliknande ört med grova, ihåliga stjälkar (upp till 4 m).',
+            'Stora, ganska tunna blad (20–40 cm långa) med tydligt HJÄRTFORMAD bladbas och långa mjuka hår längs nerverna undertill.',
+            'Ljusgrön eller svagt rödtonad stam (saknar parkslidets rödbruna fläckar) och grönvita blomklasar.'
+        ],
+        habitat: 'Frisk till fuktig, näringsrik mark vid gamla trädgårdar, parker, vägkanter, utkast, skogsbryn och sötvattensstränder.',
+        lookalikes: 'Förväxlas med parkslide (Reynoutria japonica: mindre blad 5–15 cm med tvärhuggen bas, rödfläckig stam, kritvita blommor) och hybridslide (Reynoutria x bohemica: mellanting med rödfläckig stam och kritvita blommor).',
+        lookalikeSpecies: [
+            { label: 'Parkslide', query: 'Parkslide Reynoutria japonica', match: 'parkslide' },
+            { label: 'Hybridslide', query: 'Hybridslide Reynoutria bohemica', match: 'hybridslide' }
+        ]
+    },
+    {
+        id: 'hybridslide',
+        sv: 'Hybridslide',
+        lat: 'Reynoutria × bohemica',
+        phonetic: '[rej-no-tri-a bo-he-mi-ka]',
+        image: 'vaxter/hybridslide.jpg',
+        type: 'land',
+        regionText: 'Södra & mellersta Sverige (troligen förbisedd)',
+        eu: true,
+        euNote: 'EU-listad sedan 2025-08-07 – förbjudet att sprida, transportera, sälja eller odla.',
+        highSpreadRisk: true,
+        healthWarning: '',
+        healthLink: '',
+        spreadWarning: 'EXTREM SPRIDNINGSRISK! Sprids med minsta rot- eller stamfragment och kan dessutom sätta grobara frön. Flytta aldrig jordmassor och lägg aldrig i vanlig kompost!',
+        colors: ['vit'],
+        traits: ['tall'],
+        height: '2–4 m',
+        bloom: 'Aug–okt',
+        reportName: 'invasivaarter.nu / Artportalen',
+        reportUrl: 'https://www.invasivaarter.nu/',
+        features: [
+            'Korsning mellan parkslide och jätteslide – ofta ännu högre och mer livskraftig än parkslide.',
+            'Blad mellanstora (ca 15–25 cm), tydligt längre än breda med SVAGT HJÄRTFORMAD bas och korta styva hår på nerverna undertill.',
+            'Ihålig, bambuliknande stam med rödbruna fläckar och kritvita blomklasar.'
+        ],
+        habitat: 'Kulturpåverkad mark som ruderatmarker, schaktmassor, tippar, väg- och järnvägskanter, parker, trädgårdar och steniga stränder.',
+        lookalikes: 'Mellanting mellan föräldraarterna parkslide (mindre blad med tvärhuggen bas, helt utan hår undertill) och jätteslide (större blad 20–40 cm med djupt hjärtformad bas, grönvita blommor och ofläckad stam).',
+        lookalikeSpecies: [
+            { label: 'Parkslide', query: 'Parkslide Reynoutria japonica', match: 'parkslide' },
+            { label: 'Jätteslide', query: 'Jätteslide Reynoutria sachalinensis', match: 'jätteslide' }
+        ]
+    },
+    {
+        id: 'hostgullris',
+        sv: 'Höstgullris',
+        lat: 'Solidago gigantea',
+        phonetic: '[so-li-da-go gi-gan-te-a]',
+        image: 'vaxter/hostgullris.jpg',
+        type: 'land',
+        regionText: 'Södra & mellersta Sverige (+ östkusten & Jämtland)',
+        eu: false,
+        euNote: 'Nationellt förtecknad i Sverige sedan 2026-05-15.',
+        healthWarning: '',
+        healthLink: '',
+        spreadWarning: 'Sprids mycket effektivt med tusentals vindspridda frön per planta samt med grunda jordstammar (rhizom) och jordtransporter.',
+        colors: ['gul'],
+        traits: ['tall'],
+        height: '1–2,5 m (upp till 3 m)',
+        bloom: 'Aug–sept',
+        reportName: 'invasivaarter.nu / Artportalen',
+        reportUrl: 'https://www.invasivaarter.nu/',
+        features: [
+            'Högväxt flerårig ört (ofta högre än kanadensiskt gullris) med täta, STRUT- eller PYRAMIDFORMADE klasar av små gula blomkorgar.',
+            'KAL stjälk (ofta rödskimrande eller blådaggig), som högst gleshårig uppe i själva blomställningen.',
+            'Oskaftade, smalt lansettlika blad med sågad eller nästan helbräddad kant längs stjälken (saknar bladrosett vid basen).'
+        ],
+        habitat: 'Vägkanter, banvallar, övergivna fält, ruderatmarker, trädgårdskanter och fuktiga till friska marker.',
+        lookalikes: 'Förväxlas med kanadensiskt gullris (Solidago canadensis: hårig stjälk åtminstone upptill, bredare utbredd blomställning) och inhemskt gullris (Solidago virgaurea: betydligt lägre, har bladrosett vid basen och bredare blad).',
+        lookalikeSpecies: [
+            { label: 'Kanadensiskt gullris', query: 'Kanadensiskt gullris Solidago canadensis', match: 'kanadensiskt gullris' },
+            { label: 'Inhemskt gullris', query: 'Gullris Solidago virgaurea', match: 'inhemskt gullris' }
+        ]
     }
 ];
 
@@ -681,5 +807,9 @@ const PLANT_TAXON_IDS = {
     sjogull: 222110,
     smal_vattenpest: 219565,
     vattenpest: 219564,
-    sydfyrling: 265281
+    sydfyrling: 265281,
+    musselblomma: 264939,
+    jatteslide: 220783,
+    hybridslide: 220779,
+    hostgullris: 220326
 };
