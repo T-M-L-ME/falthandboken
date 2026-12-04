@@ -1,10 +1,11 @@
-const CACHE_NAME = 'falthandbok-v3.2';
+const CACHE_NAME = 'falthandbok-v3.3';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './css/tailwind.min.css',
   './css/nordic-theme.css',
   './css/app.css',
   './js/plants-data.js',

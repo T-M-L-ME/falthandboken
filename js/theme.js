@@ -4,6 +4,7 @@
     const THEME_KEY = 'falthandbok-nordic-theme';
     const COLS_KEY = 'falthandbok-nordic-cols';
     const DYSLEXIA_KEY = 'falthandbok-nordic-dyslexia';
+    const TEXT_SIZE_KEY = 'falthandbok-nordic-text-size';
 
     const root = document.documentElement;
     const btnTheme = document.getElementById('btn-toggle-theme');
@@ -57,12 +58,26 @@
         });
     }
 
+    function applyTextSize(size) {
+        const valid = ['normal', 'large', 'xlarge'];
+        const val = valid.indexOf(String(size)) !== -1 ? String(size) : 'normal';
+        if (val === 'normal') root.removeAttribute('data-text-size');
+        else root.setAttribute('data-text-size', val);
+
+        document.querySelectorAll('[data-setting-text-size]').forEach(function (el) {
+            const active = el.getAttribute('data-setting-text-size') === val;
+            el.classList.toggle('is-active', active);
+            el.setAttribute('aria-pressed', String(active));
+        });
+    }
+
     // Ladda sparade val vid start
     const savedTheme = localStorage.getItem(THEME_KEY);
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
     applyColumns(localStorage.getItem(COLS_KEY) || 'auto');
     applyDyslexia(localStorage.getItem(DYSLEXIA_KEY) === '1');
+    applyTextSize(localStorage.getItem(TEXT_SIZE_KEY) || 'normal');
 
     if (btnTheme) {
         btnTheme.addEventListener('click', function () {
@@ -93,6 +108,14 @@
             const next = el.getAttribute('data-setting-dyslexia');
             localStorage.setItem(DYSLEXIA_KEY, next);
             applyDyslexia(next === '1');
+        });
+    });
+
+    document.querySelectorAll('[data-setting-text-size]').forEach(function (el) {
+        el.addEventListener('click', function () {
+            const next = el.getAttribute('data-setting-text-size');
+            localStorage.setItem(TEXT_SIZE_KEY, next);
+            applyTextSize(next);
         });
     });
 })();

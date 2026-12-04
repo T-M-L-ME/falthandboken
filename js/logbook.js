@@ -4,7 +4,16 @@
 // FÄLTFYND: GPS, FOTO, KOLLEGAVISNING & DELA
 // ==========================================
 function updateLogBadge() {
-    document.getElementById('log-count-badge').textContent = fieldLogs.length;
+    const count = fieldLogs.length;
+    const desktopBadge = document.getElementById('log-count-badge');
+    if (desktopBadge) desktopBadge.textContent = count;
+    const mobileListBadge = document.getElementById('mobile-nav-log-count');
+    if (mobileListBadge) mobileListBadge.textContent = count;
+    const mobileBtnBadge = document.getElementById('mobile-nav-badge');
+    if (mobileBtnBadge) {
+        mobileBtnBadge.textContent = count > 99 ? '99+' : String(count);
+        mobileBtnBadge.classList.toggle('hidden', count === 0);
+    }
 }
 
 function mapUrlForCoords(lat, lng) {

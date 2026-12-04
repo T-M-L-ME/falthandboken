@@ -1,6 +1,6 @@
 # **Fälthandbok – Invasiva växter**
 
-En mobilvänlig och offline-anpassad fälthandbok för att snabbt känna igen, särskilja och logga 20 invasiva växter i Sverige.
+En mobilvänlig och offline-anpassad fälthandbok för att snabbt känna igen, särskilja och logga 25 invasiva växter i Sverige.
 
 App: https://T-M-L-ME.github.io/falthandboken/ <br><br>
 När du öppnar länken på mobilen kommer du få fråga om du vill installera, gör detta för att lätt komma åt webbsidan från dina appar. Detta gör även att du alltid har den senaste versionen av appen (uppdateras nästa gång du öppnar appen med internetanslutning).
@@ -10,7 +10,7 @@ När du öppnar länken på mobilen kommer du få fråga om du vill installera, 
   
 ## **Funktioner i appen**
 
-21 arter med fältfakta: Kännetecken, blomningstid, storlek, livsmiljö och varningar (t.ex. EU-listade arter och hälsovarningar).
+25 arter med fältfakta: Kännetecken, blomningstid, storlek, livsmiljö och varningar (t.ex. EU-listade arter och hälsovarningar).
 
 Förväxlingsarter: Klickbara namn på liknande inhemska och främmande arter för snabb jämförelse.
 

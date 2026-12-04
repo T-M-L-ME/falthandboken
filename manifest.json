@@ -1,7 +1,7 @@
 {
   "name": "Fälthandbok – Invasiva växter",
   "short_name": "Fälthandbok",
-  "description": "Sökbar fälthandbok för 21 invasiva växter i Sverige med varningar, GPS och rapportering.",
+  "description": "Sökbar fälthandbok för 25 invasiva växter i Sverige med varningar, GPS och rapportering.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

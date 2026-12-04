@@ -114,6 +114,13 @@ async function buildExportedPublicHtml() {
     // Låt mottagarens eget systemtema/val gälla vid start
     clone.removeAttribute('data-theme');
     clone.removeAttribute('data-dyslexia');
+    clone.removeAttribute('data-text-size');
+    clone.classList.remove('is-scroll-locked');
+    const cloneBody = clone.querySelector('body');
+    if (cloneBody) {
+        cloneBody.classList.remove('is-scroll-locked');
+        cloneBody.style.paddingRight = '';
+    }
 
     // Stäng öppna modaler och rensa dynamiskt innehåll i klonen
     clone.querySelectorAll('#modal-detail, #modal-lightbox, #modal-log, #modal-share-photo, #modal-scanner, #modal-report, #modal-mobile-pack, #modal-settings').forEach(function (m) {

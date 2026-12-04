@@ -1,7 +1,7 @@
 'use strict';
 
 // ==========================================
-// DATABAS: ALLA 20 INVASIVA VÄXTER
+// DATABAS: ALLA 25 INVASIVA VÄXTER
 // (Källa: Miljösamverkan Sverige, Fälthandbok 2023)
 // ==========================================
 const PLANTS = [
@@ -51,7 +51,7 @@ const PLANTS = [
         colors: ['gron'],
         traits: ['tall', 'woody'],
         height: 'Vanligen 6–10 m',
-        bloom: 'Sommar',
+        bloom: 'Juni–juli',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -84,7 +84,7 @@ const PLANTS = [
         colors: ['gul'],
         traits: ['tall', 'water'],
         height: 'Meterhöga blad',
-        bloom: 'Vår',
+        bloom: 'April–maj',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -112,7 +112,7 @@ const PLANTS = [
         colors: ['gron'],
         traits: ['tall', 'woody'],
         height: 'Lian upp till 20 m lång',
-        bloom: 'Försommar',
+        bloom: 'Maj–juni',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -140,7 +140,7 @@ const PLANTS = [
         colors: ['rosa', 'vit'],
         traits: ['tall', 'water'],
         height: 'Över 2 m',
-        bloom: 'Juli–sept (sen höst)',
+        bloom: 'Juli–oktober',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -171,7 +171,7 @@ const PLANTS = [
         colors: ['vit'],
         traits: ['tall'],
         height: 'Upp till 3 m',
-        bloom: 'Juli–sept',
+        bloom: 'Juli–september',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -204,7 +204,7 @@ const PLANTS = [
         colors: ['gul'],
         traits: ['tall'],
         height: '0,5–2 m',
-        bloom: 'Aug–sept',
+        bloom: 'Augusti–september',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -266,7 +266,7 @@ const PLANTS = [
         colors: ['bla'],
         traits: ['tall'],
         height: 'Upp till 2 m',
-        bloom: 'Juli–sept',
+        bloom: 'Juli–september',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -296,7 +296,7 @@ const PLANTS = [
         colors: ['vit', 'rosa'],
         traits: ['tall'],
         height: '2–3 m',
-        bloom: 'Sept–okt',
+        bloom: 'September–oktober',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -328,7 +328,7 @@ const PLANTS = [
         colors: ['gul'],
         traits: ['low'],
         height: '10–20 cm',
-        bloom: 'Juli–aug',
+        bloom: 'Juli–augusti',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -359,7 +359,7 @@ const PLANTS = [
         colors: ['rosa', 'vit'],
         traits: ['tall'],
         height: '0,6–2 m',
-        bloom: 'Sommar',
+        bloom: 'Juni–augusti',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -420,7 +420,7 @@ const PLANTS = [
         colors: ['gul'],
         traits: ['low', 'water'],
         height: 'Ca 20 cm',
-        bloom: 'Juni–sen höst',
+        bloom: 'Juni–oktober',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -448,7 +448,7 @@ const PLANTS = [
         colors: ['vit', 'rosa'],
         traits: ['tall'],
         height: 'Upp till 2 m',
-        bloom: 'Aug–okt',
+        bloom: 'Augusti–oktober',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -486,7 +486,7 @@ const PLANTS = [
         colors: ['rosa', 'vit'],
         traits: ['tall', 'woody', 'spiky'],
         height: 'Upp till 2 m',
-        bloom: 'Sommar',
+        bloom: 'Juni–augusti',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -517,7 +517,7 @@ const PLANTS = [
         colors: ['vit', 'gron'],
         traits: ['water'],
         height: 'Vattenväxt (< 3 m djup)',
-        bloom: 'Sommar',
+        bloom: 'Augusti–september',
         reportName: 'Rappen (vattenlevande arter)',
         reportUrl: 'https://rappen.nu/',
         features: [
@@ -549,7 +549,7 @@ const PLANTS = [
         colors: ['gul'],
         traits: ['low', 'water'],
         height: 'Flytblad (ner till 3 m djup)',
-        bloom: 'Sommar',
+        bloom: 'Juli–augusti',
         reportName: 'Rappen (vattenlevande arter)',
         reportUrl: 'https://rappen.nu/',
         features: [
@@ -580,7 +580,7 @@ const PLANTS = [
         colors: ['vit', 'gron'],
         traits: ['water'],
         height: 'Slingor upp till ett par meter',
-        bloom: 'Sommar',
+        bloom: 'Juli–september',
         reportName: 'Rappen (vattenlevande arter)',
         reportUrl: 'https://rappen.nu/',
         features: [
@@ -610,7 +610,7 @@ const PLANTS = [
         colors: ['vit', 'gron'],
         traits: ['water'],
         height: 'Slingor upp till ett par meter',
-        bloom: 'Sommar',
+        bloom: 'Juli–september',
         reportName: 'Rappen (vattenlevande arter)',
         reportUrl: 'https://rappen.nu/',
         features: [
@@ -640,7 +640,7 @@ const PLANTS = [
         colors: ['vit', 'rosa'],
         traits: ['low', 'water'],
         height: 'Stam 10–30 cm',
-        bloom: 'Sommar',
+        bloom: 'Juli–september',
         reportName: 'Rappen (vattenlevande arter)',
         reportUrl: 'https://rappen.nu/',
         features: [
@@ -671,7 +671,7 @@ const PLANTS = [
         colors: ['gron', 'vit'],
         traits: ['low', 'water'],
         height: 'Flytrosett (upp till 30 cm bred)',
-        bloom: 'Sommar (oansenlig)',
+        bloom: 'Juli–september',
         reportName: 'Rappen (vattenlevande arter)',
         reportUrl: 'https://rappen.nu/',
         features: [
@@ -703,7 +703,7 @@ const PLANTS = [
         colors: ['vit', 'gron'],
         traits: ['tall'],
         height: '2–4 m',
-        bloom: 'Aug–okt',
+        bloom: 'Augusti–oktober',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -735,7 +735,7 @@ const PLANTS = [
         colors: ['vit'],
         traits: ['tall'],
         height: '2–4 m',
-        bloom: 'Aug–okt',
+        bloom: 'Augusti–oktober',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -766,7 +766,7 @@ const PLANTS = [
         colors: ['gul'],
         traits: ['tall'],
         height: '1–2,5 m (upp till 3 m)',
-        bloom: 'Aug–sept',
+        bloom: 'Augusti–september',
         reportName: 'invasivaarter.nu / Artportalen',
         reportUrl: 'https://www.invasivaarter.nu/',
         features: [
@@ -813,3 +813,139 @@ const PLANT_TAXON_IDS = {
     hybridslide: 220779,
     hostgullris: 220326
 };
+
+// ==========================================
+// LÄTTLÄST SAMMANFATTNING ("Kort sagt" utan fackord)
+// ==========================================
+const PLANT_EASY_SUMMARY = {
+    blomsterlupin: {
+        sizeCue: 'Ungefär midjehög',
+        look: 'Växer tätt längs vägar med långa blå, rosa eller vita blomspiror och stjärnformade blad.',
+        action: 'Ta foto och rapportera fyndet. Släng inte blommor eller frön i naturen.'
+    },
+    gudatrad: {
+        sizeCue: 'Högt som ett träd',
+        look: 'Snabbväxande träd med mycket långa sammansatta blad och slät grå stam.',
+        action: 'Undvik hudkontakt (kan ge allergi). Förbjudet att sprida – fota och rapportera.'
+    },
+    gul_skunkkalla: {
+        sizeCue: 'Ungefär midjehög',
+        look: 'Stora gröna blad i blöt mark med en starkt gul, illaluktande blomma på våren.',
+        action: 'EU-listad art som inte får spridas. Ta foto och rapportera platsen.'
+    },
+    japansk_traddodare: {
+        sizeCue: 'Klättrar högt i träd',
+        look: 'Kraftig klätterväxt som slingrar sig runt och kan kväva träd och buskar.',
+        action: 'Rör inte rötterna i onödan – sprids lätt med rotskott. Fota och rapportera.'
+    },
+    jattebalsamin: {
+        sizeCue: 'Högre än en person',
+        look: 'Mycket hög, mjuk växt vid vatten och diken med stora rosa eller vita blommor.',
+        action: 'Skaka inte plantan – frökapslarna sprätter iväg frön. Fota och rapportera.'
+    },
+    jatteloka: {
+        sizeCue: 'Mycket högre än en person',
+        look: 'Enorm växt med stora vita blomskärmar och tjock rödfläckig stam.',
+        action: 'RÖR INTE VÄXTEN! Växtsaften ger svåra brännskador i solljus. Fota på avstånd och rapportera.'
+    },
+    kanadensiskt_gullris: {
+        sizeCue: 'Midje- till manshög',
+        look: 'Hög växt med täta gula blomtoppar på sensommaren och ludna stjälkar.',
+        action: 'Sprids snabbt med frön och rötter. Ta foto och rapportera fyndet.'
+    },
+    kaukasiskt_fetblad: {
+        sizeCue: 'Låg matta (ankelhög)',
+        look: 'Kryper som en tät matta på klippor och sten med tjocka blad och ljusrosa blommor.',
+        action: 'Undvik direkt hudkontakt (kan irritera hud). Fota och rapportera.'
+    },
+    parksallat: {
+        sizeCue: 'Manshög',
+        look: 'Hög, tät växt med stora blad och blå blommor i grupper på sommaren.',
+        action: 'Gräv inte i marken – minsta rotbit blir nya plantor. Fota och rapportera.'
+    },
+    parkslide: {
+        sizeCue: 'Högre än en person',
+        look: 'Bambuliknande, ihåliga stammar i täta snår med blad som är helt raka vid skaftet.',
+        action: 'Gräv inte och flytta aldrig jorden – minsta bit ger nya växter. Fota och rapportera.'
+    },
+    sibiriskt_fetblad: {
+        sizeCue: 'Låg matta (ankelhög)',
+        look: 'Krypande växt med tjocka blad och små gula blommor på soliga, sandiga platser.',
+        action: 'Sprids lätt med lösa växtdelar och rötter. Fota och rapportera fyndet.'
+    },
+    sidenort: {
+        sizeCue: 'Midje- till manshög',
+        look: 'Tjocka, sammetsmjuka ovala blad och runda bollar av rosa eller vita blommor.',
+        action: 'EU-listad art. Flytta inte jord eller växtdelar – fota och rapportera.'
+    },
+    sparroxbar: {
+        sizeCue: 'Buske, upp till manshög',
+        look: 'Tät buske med spretiga grenar, små blanka blad och mörkröda bär på hösten.',
+        action: 'Sprids lätt från trädgårdar ut i naturen. Fota och rapportera fyndet.'
+    },
+    strandkotula: {
+        sizeCue: 'Låg (ankelhög)',
+        look: 'Liten låg växt på våta stränder med många runda, knapplika gula blommor.',
+        action: 'Sprids lätt med vatten. Ta foto, markera GPS och rapportera.'
+    },
+    syrenslide: {
+        sizeCue: 'Manshög',
+        look: 'Hög, tät växt med långsmala spetsiga blad som har tydligt röda skaft och nerver.',
+        action: 'EU-listad. Klipp eller gräv inte i onödan – små bitar sprids med vatten. Fota och rapportera.'
+    },
+    vresros: {
+        sizeCue: 'Tät buske, upp till manshög',
+        look: 'Mycket taggig rosbuske med rynkiga blad, stora rosa eller vita blommor och platta nypon.',
+        action: 'Akta händerna för täta taggar. Ta foto och rapportera fyndet.'
+    },
+    kabomba: {
+        sizeCue: 'Under vatten',
+        look: 'Spretig, fjäderlik vattenväxt under ytan med små vita blommor som sticker upp.',
+        action: 'EU-listad. Dra inte upp lösa delar som kan flyta iväg. Fota och rapportera till Rappen.'
+    },
+    sjogull: {
+        sizeCue: 'Flyter på vattenytan',
+        look: 'Täta mattor av små näckrosliknande blad och gula blommor med fransig kant.',
+        action: 'Varje lös bit kan starta ett nytt bestånd. Fota och rapportera till Rappen.'
+    },
+    smal_vattenpest: {
+        sizeCue: 'Under vatten',
+        look: 'Täta gröna slingor under vattenytan med smala, spetsiga och bakåtböjda blad.',
+        action: 'EU-listad. Skölj av båt och redskap så den inte sprids. Fota och rapportera till Rappen.'
+    },
+    vattenpest: {
+        sizeCue: 'Under vatten',
+        look: 'Täta gröna slingor under vattenytan med små blad som sitter tre och tre runt stjälken.',
+        action: 'Sprids lätt med båtar och redskap. Fota och rapportera till Rappen.'
+    },
+    sydfyrling: {
+        sizeCue: 'Låg i eller vid vatten',
+        look: 'Täta gröna mattor i vattenkanten eller under ytan med tjocka spetsiga små blad.',
+        action: 'Växer året om från minsta bit. Fota och rapportera till Rappen.'
+    },
+    musselblomma: {
+        sizeCue: 'Flyter på vattenytan',
+        look: 'Flytande ljusgröna bladrosetter som ser ut som små ludna salladshuvuden på vattnet.',
+        action: 'EU-listad. Häll aldrig ut damm- eller akvarieväxter. Fota och rapportera till Rappen.'
+    },
+    jatteslide: {
+        sizeCue: 'Mycket högre än en person',
+        look: 'Enorm bambulik växt med mycket stora hjärtformade blad och ljusgrön, ofläckad stam.',
+        action: 'EU-listad med extrem spridningsrisk! Gräv eller flytta aldrig jorden. Fota och rapportera.'
+    },
+    hybridslide: {
+        sizeCue: 'Mycket högre än en person',
+        look: 'Mycket hög bambulik växt med rödfläckig stam och blad som är svagt hjärtformade vid skaftet.',
+        action: 'EU-listad med extrem spridningsrisk! Gräv eller flytta aldrig jorden. Fota och rapportera.'
+    },
+    hostgullris: {
+        sizeCue: 'Högre än en person',
+        look: 'Hög växt med gula, spetsiga blomklasar på sensommaren och helt slät, kal stjälk.',
+        action: 'Sprids snabbt med frön och jordmassor. Fota och rapportera fyndet.'
+    }
+};
+
+// Sortera alltid arterna i svensk bokstavsordning (A–Ö)
+PLANTS.sort(function (a, b) {
+    return a.sv.localeCompare(b.sv, 'sv');
+});

@@ -127,6 +127,13 @@ body {
     transition: background-color 0.18s ease, color 0.18s ease;
 }
 
+[data-text-size="large"] {
+    font-size: 112.5%;
+}
+[data-text-size="xlarge"] {
+    font-size: 125%;
+}
+
 [data-dyslexia="1"] body {
     line-height: 1.75;
     letter-spacing: 0.03em;

@@ -110,6 +110,38 @@ function copyTextSafe(text, successMsg) {
     }
 }
 
+let bodyScrollLocked = false;
+
+function syncBodyScrollLock() {
+    const mobileNav = document.getElementById('mobile-nav-panel');
+    const mobileNavOpen = Boolean(mobileNav && !mobileNav.hidden);
+    const shouldLock = openModalStack.length > 0 || mobileNavOpen;
+
+    if (shouldLock && !bodyScrollLocked) {
+        const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+        bodyScrollLocked = true;
+        document.documentElement.classList.add('is-scroll-locked');
+        document.body.classList.add('is-scroll-locked');
+        if (scrollbarW > 0) {
+            document.body.style.paddingRight = scrollbarW + 'px';
+        }
+    } else if (!shouldLock && bodyScrollLocked) {
+        bodyScrollLocked = false;
+        document.documentElement.classList.remove('is-scroll-locked');
+        document.body.classList.remove('is-scroll-locked');
+        document.body.style.paddingRight = '';
+    }
+}
+
+// Förhindra att pekskärmar (t.ex. iOS Safari) skrollar bakgrunden bakom öppen modal/meny
+document.addEventListener('touchmove', function (e) {
+    if (!bodyScrollLocked) return;
+    const scroller = e.target && e.target.closest ? e.target.closest('.overflow-y-auto, #mobile-nav-panel') : null;
+    if (!scroller || scroller.scrollHeight <= scroller.clientHeight) {
+        e.preventDefault();
+    }
+}, { passive: false });
+
 function hideModalDom(id) {
     const m = document.getElementById(id);
     if (!m) return;
@@ -117,6 +149,9 @@ function hideModalDom(id) {
     m.classList.remove('flex');
     if (id === 'modal-scanner' && typeof stopLiveCamera === 'function') {
         stopLiveCamera();
+    }
+    if (id === 'modal-detail') {
+        stopSpeech();
     }
 }
 
@@ -131,6 +166,7 @@ function openModal(id) {
         openModalStack.splice(existingIdx, 1);
     }
     openModalStack.push(id);
+    syncBodyScrollLock();
 
     if (pendingHistoryBack) {
         pendingHistoryBack = false;
@@ -143,10 +179,14 @@ function openModal(id) {
 function closeModal(id) {
     const idx = openModalStack.lastIndexOf(id);
     hideModalDom(id);
-    if (idx === -1) return;
+    if (idx === -1) {
+        syncBodyScrollLock();
+        return;
+    }
 
     const wasTop = idx === openModalStack.length - 1;
     openModalStack.splice(idx, 1);
+    syncBodyScrollLock();
 
     if (wasTop && window.history.state && window.history.state.modalId === id) {
         pendingHistoryBack = true;
@@ -163,6 +203,7 @@ window.addEventListener('popstate', function () {
     if (openModalStack.length > 0) {
         const topId = openModalStack.pop();
         hideModalDom(topId);
+        syncBodyScrollLock();
     }
 });
 
@@ -286,6 +327,21 @@ function initPwaAndBanner() {
 function loadEmbeddedData() {
     if (window.EMBEDDED_PLANT_IMAGES && typeof window.EMBEDDED_PLANT_IMAGES === 'object') {
         embeddedImages = Object.assign({}, window.EMBEDDED_PLANT_IMAGES);
+    }
+    // Baka även in bilder lagrade via filnamnsnyckel (window.EMBEDDED_IMAGES) så alla arter funkar i export, skanner & lightbox
+    if (window.EMBEDDED_IMAGES && typeof window.EMBEDDED_IMAGES === 'object' && Array.isArray(PLANTS)) {
+        const byPath = {};
+        Object.keys(window.EMBEDDED_IMAGES).forEach(function (k) {
+            const clean = String(k).replace(/^\.\//, '').replace(/^\/+/, '');
+            byPath[clean] = window.EMBEDDED_IMAGES[k];
+        });
+        PLANTS.forEach(function (p) {
+            if (embeddedImages[p.id]) return;
+            const imgKey = String(p.image || '').replace(/^\.\//, '').replace(/^\/+/, '');
+            if (byPath[imgKey]) {
+                embeddedImages[p.id] = byPath[imgKey];
+            }
+        });
     }
     if (window.EMBEDDED_EXTRA_IMAGES && typeof window.EMBEDDED_EXTRA_IMAGES === 'object') {
         embeddedExtraImages = Object.assign({}, window.EMBEDDED_EXTRA_IMAGES);
@@ -439,16 +495,16 @@ function updateFilterChipStyles() {
         const on = f === activeFilter;
         if (f === 'warning') {
             btn.className = on
-                ? 'filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-700 text-white border border-rose-700 shadow-sm transition-all'
-                : 'filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100/80 transition-all';
+                ? 'filter-chip shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-700 text-white border border-rose-700 shadow-sm transition-all'
+                : 'filter-chip shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100/80 transition-all';
         } else if (f === 'eu') {
             btn.className = on
-                ? 'filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-700 text-white border border-indigo-700 shadow-sm transition-all'
-                : 'filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100/80 transition-all';
+                ? 'filter-chip shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-700 text-white border border-indigo-700 shadow-sm transition-all'
+                : 'filter-chip shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100/80 transition-all';
         } else {
             btn.className = on
-                ? 'filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900 shadow-sm transition-all'
-                : 'filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/80 transition-all';
+                ? 'filter-chip shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900 shadow-sm transition-all'
+                : 'filter-chip shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/80 transition-all';
         }
     });
 }
@@ -491,7 +547,7 @@ function buildBadgesHtml(p) {
     if (p.type === 'water') {
         parts.push('<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200">VATTENVÄXT</span>');
     }
-    if (p.id === 'parkslide' || p.id === 'parksallat' || p.id === 'syrenslide') {
+    if (hasHighSpreadRisk(p)) {
         parts.push('<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">ROT-SPRIDNING</span>');
     }
     return parts.join('');
@@ -580,27 +636,139 @@ function renderGrid() {
 }
 
 // ==========================================
-// FÖRVÄXLINGSARTER: GÖR ARTNAMN KLICKBARA FÖR KOPIERING
+// FÖRVÄXLINGSARTER: ÖPPNA DIREKT I APPEN ELLER KOPIERA NAMN
 // ==========================================
+const ICON_SPEAKER_SVG = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+const ICON_STOP_SVG = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>';
+const ICON_WARN_SVG = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+const ICON_RULER_SVG = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6 4-4 4 4"/><path d="M12 2v20"/><path d="m8 18 4 4 4-4"/></svg>';
+const ICON_CALENDAR_SVG = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+const ICON_EYE_SVG = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const ICON_ARROW_SVG = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+const ICON_COPY_SVG = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+
+let isSpeakingDetail = false;
+
+function updateSpeakButtonUi(speaking) {
+    isSpeakingDetail = Boolean(speaking);
+    const btn = document.getElementById('detail-btn-speak');
+    if (!btn) return;
+    btn.classList.toggle('is-speaking', isSpeakingDetail);
+    btn.setAttribute('aria-pressed', String(isSpeakingDetail));
+    btn.setAttribute('aria-label', isSpeakingDetail ? 'Stoppa uppläsning' : 'Lyssna på beskrivningen');
+    btn.innerHTML = (isSpeakingDetail ? ICON_STOP_SVG : ICON_SPEAKER_SVG)
+        + '<span id="detail-btn-speak-label">' + (isSpeakingDetail ? 'Stoppa' : 'Lyssna') + '</span>';
+}
+
+function stopSpeech() {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    updateSpeakButtonUi(false);
+}
+
+function buildSpeechText(p) {
+    const easy = (typeof PLANT_EASY_SUMMARY !== 'undefined' && PLANT_EASY_SUMMARY[p.id]) ? PLANT_EASY_SUMMARY[p.id] : null;
+    const parts = [p.sv + '.'];
+    if (p.healthWarning) parts.push('Hälsovarning! ' + p.healthWarning);
+    if (p.eu) parts.push('E U-listad art. Förbjudet att sprida.');
+    if (easy) {
+        parts.push('Storlek: ' + easy.sizeCue + '.');
+        parts.push('Utseende: ' + easy.look);
+        parts.push('Gör så här: ' + easy.action);
+    } else {
+        if (p.height) parts.push('Storlek: ' + p.height + '.');
+        if (p.features && p.features.length) parts.push('Kännetecken: ' + p.features.join(' '));
+        if (p.spreadWarning) parts.push('Spridningsrisk: ' + p.spreadWarning);
+    }
+    if (p.bloom) parts.push('Blommar: ' + p.bloom + '.');
+    return parts.join(' ');
+}
+
+function togglePlantSpeech(p) {
+    if (!('speechSynthesis' in window)) {
+        showToast('Uppläsning stöds inte i denna webbläsare');
+        return;
+    }
+    if (isSpeakingDetail) {
+        stopSpeech();
+        return;
+    }
+    stopSpeech();
+    try {
+        const utter = new SpeechSynthesisUtterance(buildSpeechText(p));
+        utter.lang = 'sv-SE';
+        utter.rate = 0.94;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const svVoice = voices.find(function (v) { return /^sv/i.test(v.lang || ''); });
+        if (svVoice) utter.voice = svVoice;
+        utter.onend = function () { updateSpeakButtonUi(false); };
+        utter.onerror = function () { updateSpeakButtonUi(false); };
+        updateSpeakButtonUi(true);
+        window.speechSynthesis.speak(utter);
+    } catch (e) {
+        updateSpeakButtonUi(false);
+        showToast('Kunde inte starta uppläsning');
+    }
+}
+
+function findInAppPlantForLookalike(sp, currentPlantId) {
+    if (!sp || !Array.isArray(PLANTS)) return null;
+    const candidates = [sp.label, sp.match].map(normalizeKey).filter(Boolean);
+    const aliases = { vanligvattenpest: 'vattenpest' };
+    for (let i = 0; i < candidates.length; i++) {
+        const key = aliases[candidates[i]] || candidates[i];
+        const hit = PLANTS.find(function (p) {
+            return p.id !== currentPlantId && (normalizeKey(p.sv) === key || normalizeKey(p.id) === key);
+        });
+        if (hit) return hit;
+    }
+    return null;
+}
+
 function buildLookalikeHtml(plant) {
     let html = esc(plant.lookalikes || '');
     const list = Array.isArray(plant.lookalikeSpecies) ? plant.lookalikeSpecies : [];
+    let hasInternal = false;
+    let hasExternal = false;
 
-    // Gör artnamn inuti själva förklaringstexten klickbara
-    list.forEach(function (sp) {
+    const resolved = list.map(function (sp) {
+        const inApp = findInAppPlantForLookalike(sp, plant.id);
+        if (inApp) hasInternal = true;
+        else hasExternal = true;
+        return { sp: sp, inApp: inApp };
+    });
+
+    // Gör artnamn inuti själva förklaringstexten klickbara (hoppa i appen eller kopiera)
+    resolved.forEach(function (item) {
+        const sp = item.sp;
         if (!sp.match) return;
         const safeMatch = esc(sp.match).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const re = new RegExp('(' + safeMatch + ')', 'i');
-        html = html.replace(re, '<button type="button" class="lookalike-inline" data-copy-species="' + esc(sp.query) + '" title="Tryck för att kopiera namnet">$1</button>');
+        if (item.inApp) {
+            html = html.replace(re, '<button type="button" class="lookalike-inline" data-open-plant="' + esc(item.inApp.id) + '" title="Öppna ' + esc(item.inApp.sv) + ' i handboken">$1</button>');
+        } else {
+            html = html.replace(re, '<button type="button" class="lookalike-inline" data-copy-species="' + esc(sp.query) + '" title="Tryck för att kopiera namnet">$1</button>');
+        }
     });
 
     let chips = '';
-    if (list.length > 0) {
+    if (resolved.length > 0) {
+        let hintText = 'Tryck på en liknande växt för att kopiera namnet:';
+        if (hasInternal && hasExternal) {
+            hintText = 'Pil öppnar växten direkt här i handboken · övriga kopierar namnet för bildsökning:';
+        } else if (hasInternal) {
+            hintText = 'Tryck på en växt nedan för att öppna och jämföra bilder direkt i handboken:';
+        }
         chips = '<div class="pt-2.5 space-y-1.5">'
-            + '<div class="text-[11px] font-semibold text-slate-400">Tryck på en liknande växt för att kopiera namnet (för snabb googling):</div>'
+            + '<div class="text-[11px] font-semibold text-slate-400">' + hintText + '</div>'
             + '<div class="flex flex-wrap gap-1.5">'
-            + list.map(function (sp) {
-                return '<button type="button" data-copy-species="' + esc(sp.query) + '" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-800 active:scale-95 transition-all">' + esc(sp.label) + '</button>';
+            + resolved.map(function (item) {
+                const sp = item.sp;
+                if (item.inApp) {
+                    return '<button type="button" data-open-plant="' + esc(item.inApp.id) + '" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 text-white border border-slate-900 text-xs font-bold active:scale-95 transition-all">' + esc(sp.label) + ICON_ARROW_SVG + '</button>';
+                }
+                return '<button type="button" data-copy-species="' + esc(sp.query) + '" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-800 active:scale-95 transition-all">' + ICON_COPY_SVG + esc(sp.label) + '</button>';
             }).join('')
             + '</div></div>';
     }
@@ -716,12 +884,24 @@ function renderDetailInatGallery(plant) {
 function openPlantDetail(plantId) {
     const p = PLANTS.find(function (x) { return x.id === plantId; });
     if (!p) return;
+    stopSpeech();
     activeDetailPlantId = p.id;
 
     document.getElementById('detail-region-tag').textContent = (p.type === 'water' ? 'Vattenväxt • ' : 'Landväxt • ') + p.regionText;
     document.getElementById('detail-title').textContent = p.sv;
     document.getElementById('detail-latin').textContent = p.lat;
     document.getElementById('detail-phonetic').textContent = p.phonetic;
+
+    const speakBtn = document.getElementById('detail-btn-speak');
+    if (speakBtn) {
+        if ('speechSynthesis' in window) {
+            speakBtn.classList.remove('hidden');
+            updateSpeakButtonUi(false);
+            speakBtn.onclick = function () { togglePlantSpeech(p); };
+        } else {
+            speakBtn.classList.add('hidden');
+        }
+    }
 
     const reportLink = document.getElementById('detail-btn-report-link');
     const taxonId = p.taxonId || (typeof PLANT_TAXON_IDS !== 'undefined' ? PLANT_TAXON_IDS[p.id] : null);
@@ -735,12 +915,13 @@ function openPlantDetail(plantId) {
 
     const body = document.getElementById('detail-body');
     body.innerHTML = '';
+    body.scrollTop = 0;
 
     // 1. Hälsovarning
     if (p.healthWarning) {
         const warn = document.createElement('div');
         warn.className = 'bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-2';
-        warn.innerHTML = '<div class="text-xs font-extrabold uppercase tracking-wider text-rose-800">Hälsovarning</div>'
+        warn.innerHTML = '<div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-800">' + ICON_WARN_SVG + '<span>Hälsovarning</span></div>'
             + '<p class="text-sm font-bold text-rose-900 leading-snug">' + esc(p.healthWarning) + '</p>'
             + (p.healthLink ? '<a href="' + esc(p.healthLink) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 underline">Sjukvårdsupplysningen 1177 ↗</a>' : '');
         body.appendChild(warn);
@@ -797,12 +978,31 @@ function openPlantDetail(plantId) {
     imgCard.appendChild(galleryBox);
     body.appendChild(imgCard);
 
-    // 3. Snabbfakta
+    // 2b. Lättläst "Kort sagt"-ruta (utseende + vad man ska göra, utan fackord)
+    const easy = (typeof PLANT_EASY_SUMMARY !== 'undefined' && PLANT_EASY_SUMMARY[p.id]) ? PLANT_EASY_SUMMARY[p.id] : null;
+    if (easy) {
+        const easyBox = document.createElement('div');
+        easyBox.className = 'easy-summary-box space-y-2';
+        easyBox.innerHTML = ''
+            + '<div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500">' + ICON_EYE_SVG + '<span>Kort sagt</span></div>'
+            + '<p class="text-sm text-slate-800 font-semibold leading-snug"><span class="text-slate-500 font-bold">Utseende: </span>' + esc(easy.look) + '</p>'
+            + '<p class="text-sm text-slate-800 leading-snug"><span class="text-slate-500 font-bold">Gör så här: </span>' + esc(easy.action) + '</p>';
+        body.appendChild(easyBox);
+    }
+
+    // 3. Snabbfakta (med vardagsjämförelse för storlek + tydliga linjeikoner)
     const metaGrid = document.createElement('div');
     metaGrid.className = 'grid grid-cols-2 gap-2.5';
     metaGrid.innerHTML = ''
-        + '<div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Storlek</div><div class="text-sm font-bold text-slate-800 mt-0.5">' + esc(p.height) + '</div></div>'
-        + '<div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Blomning</div><div class="text-sm font-bold text-slate-800 mt-0.5">' + esc(p.bloom) + '</div></div>';
+        + '<div class="bg-white rounded-2xl border border-slate-200 p-3">'
+        + '  <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-400 font-bold">' + ICON_RULER_SVG + '<span>Storlek</span></div>'
+        + '  <div class="text-sm font-bold text-slate-800 mt-0.5">' + esc(p.height) + '</div>'
+        + (easy && easy.sizeCue ? '  <div class="text-xs text-slate-500 mt-0.5">' + esc(easy.sizeCue) + '</div>' : '')
+        + '</div>'
+        + '<div class="bg-white rounded-2xl border border-slate-200 p-3">'
+        + '  <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-400 font-bold">' + ICON_CALENDAR_SVG + '<span>Blomning</span></div>'
+        + '  <div class="text-sm font-bold text-slate-800 mt-0.5">' + esc(p.bloom) + '</div>'
+        + '</div>';
     body.appendChild(metaGrid);
 
     // 4. EU-status & rapportering
@@ -965,6 +1165,10 @@ document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeModal('modal-lightbox');
         else if (e.key === 'ArrowLeft') stepLightbox(-1);
         else if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+    }
+    if (e.key === 'Escape' && openModalStack.length > 0) {
+        closeModal(openModalStack[openModalStack.length - 1]);
     }
 });
 
@@ -1045,6 +1249,7 @@ document.getElementById('btn-download-sw').addEventListener('click', function ()
         panel.hidden = !open;
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         toggle.setAttribute('aria-label', open ? 'Stäng meny' : 'Öppna meny');
+        syncBodyScrollLock();
     }
     toggle.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -1133,8 +1338,8 @@ document.querySelectorAll('.trait-chip').forEach(function (btn) {
 
         const on = scanState.traits.indexOf(tr) !== -1;
         btn.className = on
-            ? 'trait-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900'
-            : 'trait-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+            ? 'trait-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900'
+            : 'trait-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
         renderScanResults();
     });
 });
@@ -1144,6 +1349,11 @@ document.addEventListener('click', function (e) {
     const closeBtn = e.target.closest('[data-close-modal]');
     if (closeBtn) {
         closeModal(closeBtn.getAttribute('data-close-modal'));
+        return;
+    }
+    const openPlant = e.target.closest('[data-open-plant]');
+    if (openPlant) {
+        openPlantDetail(openPlant.getAttribute('data-open-plant'));
         return;
     }
     const copySpecies = e.target.closest('[data-copy-species]');
