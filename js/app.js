@@ -121,14 +121,12 @@ function syncBodyScrollLock() {
         const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
         bodyScrollLocked = true;
         document.documentElement.classList.add('is-scroll-locked');
-        document.body.classList.add('is-scroll-locked');
         if (scrollbarW > 0) {
             document.body.style.paddingRight = scrollbarW + 'px';
         }
     } else if (!shouldLock && bodyScrollLocked) {
         bodyScrollLocked = false;
         document.documentElement.classList.remove('is-scroll-locked');
-        document.body.classList.remove('is-scroll-locked');
         document.body.style.paddingRight = '';
     }
 }
@@ -657,7 +655,7 @@ function updateSpeakButtonUi(speaking) {
     btn.setAttribute('aria-pressed', String(isSpeakingDetail));
     btn.setAttribute('aria-label', isSpeakingDetail ? 'Stoppa uppläsning' : 'Lyssna på beskrivningen');
     btn.innerHTML = (isSpeakingDetail ? ICON_STOP_SVG : ICON_SPEAKER_SVG)
-        + '<span id="detail-btn-speak-label">' + (isSpeakingDetail ? 'Stoppa' : 'Lyssna') + '</span>';
+        + '<span id="detail-btn-speak-label" class="hidden sm:inline">' + (isSpeakingDetail ? 'Stoppa' : 'Lyssna') + '</span>';
 }
 
 function stopSpeech() {
@@ -889,8 +887,6 @@ function openPlantDetail(plantId) {
 
     document.getElementById('detail-region-tag').textContent = (p.type === 'water' ? 'Vattenväxt • ' : 'Landväxt • ') + p.regionText;
     document.getElementById('detail-title').textContent = p.sv;
-    document.getElementById('detail-latin').textContent = p.lat;
-    document.getElementById('detail-phonetic').textContent = p.phonetic;
 
     const speakBtn = document.getElementById('detail-btn-speak');
     if (speakBtn) {
@@ -916,6 +912,16 @@ function openPlantDetail(plantId) {
     const body = document.getElementById('detail-body');
     body.innerHTML = '';
     body.scrollTop = 0;
+
+    // 0. Latinskt namn & uttal i full bredd (skrollar med innehållet så toppfältet förblir kompakt på mobil)
+    if (p.lat || p.phonetic) {
+        const latinBar = document.createElement('div');
+        latinBar.className = 'detail-latin-bar';
+        latinBar.innerHTML = ''
+            + (p.lat ? '<span id="detail-latin" class="detail-latin-name">' + esc(p.lat) + '</span>' : '')
+            + (p.phonetic ? '<span id="detail-phonetic" class="font-mono-tech detail-latin-phonetic">' + esc(p.phonetic) + '</span>' : '');
+        body.appendChild(latinBar);
+    }
 
     // 1. Hälsovarning
     if (p.healthWarning) {

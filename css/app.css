@@ -302,11 +302,42 @@
     padding: 0.9rem 1rem;
 }
 
-/* Aktiv uppläsningsknapp */
+/* Aktiv uppläsningsknapp & kompakt mobilknapp i detaljvyns toppfält */
+.detail-speak-btn {
+    height: 2.6rem;
+    padding: 0 0.75rem;
+}
+@media (max-width: 639px) {
+    .detail-speak-btn {
+        width: 2.85rem;
+        height: 2.85rem;
+        padding: 0;
+    }
+}
 #detail-btn-speak.is-speaking {
     background-color: var(--accent-primary) !important;
     color: var(--accent-on) !important;
     border-color: var(--accent-shadow) !important;
+}
+
+/* Latinskt namn & uttal i full bredd överst i detaljvyns innehåll */
+.detail-latin-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6rem;
+    row-gap: 0.15rem;
+    padding: 0 0.15rem;
+}
+.detail-latin-name {
+    font-size: 0.875rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+.detail-latin-phonetic {
+    font-size: 0.78rem;
+    color: var(--text-muted);
 }
 
 /* Färgfilter-prickar inuti fyrkantiga filterchips */
@@ -560,9 +591,10 @@ img, video, canvas, iframe, embed, object { max-width: 100%; }
 
 #mobile-nav-panel[hidden] { display: none; }
 
-/* Lås bakgrundsskroll när detaljvy, modal eller meny är öppen */
-html.is-scroll-locked,
-body.is-scroll-locked {
+/* Lås bakgrundsskroll när detaljvy, modal eller meny är öppen.
+   OBS: sätt INTE overflow:hidden på body – det skapar en egen skrollbehållare
+   som får sticky-headern (och mobilmenyn) att hoppa upp ur bild när man skrollat ner. */
+html.is-scroll-locked {
     overflow: hidden !important;
     overscroll-behavior: none;
 }
