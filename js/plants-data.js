@@ -654,7 +654,7 @@ const PLANTS = [
             { label: 'Fyrling', query: 'Fyrling Crassula aquatica', match: 'fyrling' },
             { label: 'Lånkar', query: 'Lånke Callitriche', match: 'Lånkar' }
         ]
-    }
+    },
     {
         id: 'musselblomma',
         sv: 'Musselblomma',
