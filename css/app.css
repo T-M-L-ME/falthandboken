@@ -567,3 +567,23 @@ img, video, canvas, iframe, embed, object { max-width: 100%; }
     html body #detail-btn-log,
     html body #detail-btn-report-link { flex: 1 1 100%; }
 }
+/* Skydda knappar och växtkort mot Tailwind CDN:s [type="button"] { background: transparent } */
+body .plant-card,
+body .btn-secondary,
+body .icon-btn,
+body .seg-btn {
+    background-color: var(--bg-surface) !important;
+}
+body .btn-secondary:hover,
+body .icon-btn:hover,
+body .seg-btn:hover {
+    background-color: var(--bg-subtle) !important;
+}
+body .btn-clean,
+body .seg-btn.is-active {
+    background-color: var(--accent-primary) !important;
+    color: var(--accent-on) !important;
+}
+body .btn-clean:hover {
+    background-color: var(--accent-hover) !important;
+}
