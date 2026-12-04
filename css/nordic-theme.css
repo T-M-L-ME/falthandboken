@@ -1,0 +1,255 @@
+/* ==========================================
+   NORDISK PAPPERSSTIL – B. TAKTIL TRYCKSAK (FYRKANTIG)
+   Delad grundstil för hela din appfamilj.
+   Ljust: Papper / Mörkt: Skiffer · Atkinson Hyperlegible Next
+=========================================== */
+:root {
+    color-scheme: light;
+
+    /* Papper & bläck */
+    --bg-canvas: #F6F4EE;
+    --bg-surface: #FCFBF8;
+    --bg-surface-alpha: rgba(252, 251, 248, 0.96);
+    --bg-subtle: #ECE8DF;
+    --bg-subtle-hover: #E2DDD2;
+    --border-hairline: #C8C0B1;
+    --border-strong: #1F2328;
+    --shadow-hard: #C8C0B1;
+    --shadow-hard-dark: #1F2328;
+
+    --text-primary: #1F2328;
+    --text-secondary: #4D545C;
+    --text-muted: #5F666E;
+
+    /* Standardaccent (Fjordblå – åsidosätts per app i app.css) */
+    --accent-primary: #2B5B75;
+    --accent-hover: #21475C;
+    --accent-on: #FCFBF8;
+    --accent-shadow: #173445;
+    --accent-ring: rgba(43, 91, 117, 0.24);
+
+    /* Semantiska status- & kodfärger */
+    --state-correct: #2C694D;
+    --state-correct-bg: #E5F1EB;
+    --state-correct-border: #8CBCA4;
+
+    --state-wrong: #B53B34;
+    --state-wrong-bg: #F7E8E6;
+    --state-wrong-border: #D99B95;
+
+    --state-hint: #B87B14;
+    --state-hint-text: #8A5C12;
+    --state-hint-bg: #F6EEDF;
+    --state-hint-border: #D4B47B;
+
+    --tag-eu: #3B5598;
+    --tag-eu-bg: #E9EEF8;
+    --tag-eu-border: #A8B9DF;
+
+    --tag-water: #255A74;
+    --tag-water-bg: #E6F0F5;
+    --tag-water-border: #9CC2D6;
+
+    /* Geometri: Fyrkantig Taktil Trycksak */
+    --font-sans: 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --radius-card: 4px;
+    --radius-control: 4px;
+    --radius-pill: 3px;
+    --border-w: 1.5px;
+    --tactile-shadow: 0 3px 0 0 var(--shadow-hard);
+    --tactile-shadow-sm: 0 2px 0 0 var(--shadow-hard);
+    --tactile-shadow-accent: 0 3px 0 0 var(--accent-shadow);
+    --modal-shadow: 0 6px 0 0 rgba(31, 35, 40, 0.18), 0 20px 44px -16px rgba(31, 35, 40, 0.24);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-canvas: #181A1D;
+    --bg-surface: #22252A;
+    --bg-surface-alpha: rgba(34, 37, 42, 0.96);
+    --bg-subtle: #2C3037;
+    --bg-subtle-hover: #353A43;
+    --border-hairline: #444B56;
+    --border-strong: #EAE6DF;
+    --shadow-hard: #0E1012;
+    --shadow-hard-dark: #0A0B0D;
+
+    --text-primary: #EAE6DF;
+    --text-secondary: #B7BDC6;
+    --text-muted: #9BA2AC;
+
+    --accent-primary: #7EB3D1;
+    --accent-hover: #94C2DC;
+    --accent-on: #12171A;
+    --accent-shadow: #4A7A96;
+    --accent-ring: rgba(126, 179, 209, 0.3);
+
+    --state-correct: #7BC4A0;
+    --state-correct-bg: #1D3228;
+    --state-correct-border: #3B6D54;
+
+    --state-wrong: #E88279;
+    --state-wrong-bg: #382221;
+    --state-wrong-border: #7A4441;
+
+    --state-hint: #E5B763;
+    --state-hint-text: #E5B763;
+    --state-hint-bg: #342B1D;
+    --state-hint-border: #735B35;
+
+    --tag-eu: #8EB0F5;
+    --tag-eu-bg: #202A3D;
+    --tag-eu-border: #465E8F;
+
+    --tag-water: #84BDD9;
+    --tag-water-bg: #1C2E38;
+    --tag-water-border: #3C667C;
+
+    --modal-shadow: 0 6px 0 0 #0B0C0E, 0 24px 52px -14px rgba(0, 0, 0, 0.65);
+}
+
+/* ==========================================
+   GRUNDTYPOGRAFI & DYSLEXILÄGE
+=========================================== */
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas) !important;
+    color: var(--text-primary) !important;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    touch-action: manipulation;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+[data-dyslexia="1"] body {
+    line-height: 1.75;
+    letter-spacing: 0.03em;
+    word-spacing: 0.08em;
+}
+
+input, textarea, select {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   TAKTILA KNAPPAR & FÄLT
+=========================================== */
+.btn-clean {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.15rem;
+    border-radius: var(--radius-control);
+    font-weight: 700;
+    background-color: var(--accent-primary);
+    color: var(--accent-on);
+    border: var(--border-w) solid var(--accent-shadow);
+    box-shadow: var(--tactile-shadow-accent);
+    transition: background-color 0.14s ease, transform 0.08s ease, box-shadow 0.08s ease;
+    cursor: pointer;
+}
+.btn-clean:hover {
+    background-color: var(--accent-hover);
+}
+.btn-clean:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 var(--accent-shadow);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.68rem 1rem;
+    border-radius: var(--radius-control);
+    font-weight: 700;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: var(--border-w) solid var(--border-hairline);
+    box-shadow: var(--tactile-shadow-sm);
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.08s ease;
+    cursor: pointer;
+}
+.btn-secondary:hover {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+}
+.btn-secondary:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.icon-btn {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: var(--radius-control);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: var(--border-w) solid var(--border-hairline);
+    box-shadow: var(--tactile-shadow-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.08s ease;
+    cursor: pointer;
+}
+.icon-btn:hover {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+}
+.icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.input-clean {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: var(--border-w) solid var(--border-hairline);
+    border-radius: var(--radius-control);
+    padding: 0.64rem 0.9rem;
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-clean::placeholder { color: var(--text-muted); }
+.input-clean:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+@keyframes popIn {
+    0% { transform: translateY(6px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+.animate-pop {
+    animation: popIn 0.18s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
